@@ -6,7 +6,7 @@
 /*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 11:55:00 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/19 19:36:27 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/20 16:07:13 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,6 +28,7 @@ static t_token	*create_token(char *input, t_token_type type)
 		return (NULL);
 	}
 	new_token->type = type;
+	new_token->prev = NULL;
 	new_token->next = NULL;
 	return (new_token);
 }
@@ -51,6 +52,7 @@ t_token	*add_token_to_list(t_token **head, char *str, t_token_type type)
 	while (current->next)
 		current = current->next;
 	current->next = new_token;
+	new_token->prev = current;
 	return (*head);
 }
 
@@ -60,8 +62,8 @@ t_token	*init_token(char *input, t_data *data)
 	t_token	*tokens;
 
 	i = 0;
+	(void)data;
 	tokens = NULL;
-	input = replace_dollar_in_str(input, data);
 	while (input && input[i])
 	{
 		while (input[i] == ' ' || input[i] == '\t')
@@ -69,6 +71,5 @@ t_token	*init_token(char *input, t_data *data)
 		handle_operator(input, &i, &tokens);
 		handle_command(input, &i, &tokens);
 	}
-	free(input);
 	return (tokens);
 }

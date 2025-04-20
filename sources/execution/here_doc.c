@@ -6,19 +6,21 @@
 /*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/19 19:32:18 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/20 13:45:55 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-static char	*sanitize_line(char *line)
+static char	*sanitize_line(char *line, char *lim, size_t lim_size)
 {
 	t_data	*data;
 	char	*new_line;
 
 	if (!line)
 		return (NULL);
+	if (ft_strncmp(lim, line, lim_size + 1) == 0)
+		return (line);
 	data = get_data(NULL);
 	new_line = replace_dollar_in_str(line, data);
 	free(line);
@@ -34,11 +36,12 @@ static int	create_here_doc(int fd, char *lim)
 
 	line = NULL;
 	lim_size = ft_strlen(lim);
+	printf("limiter : %s\n", lim);
 	while (1)
 	{
 		ft_printf_fd("here_doc> ", 2);
 		line = get_next_line(0);
-		line = sanitize_line(line);
+		line = sanitize_line(line, lim, lim_size);
 		if (!line)
 		{
 			close(fd);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_command.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/16 16:35:52 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/20 13:36:15 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,11 @@ static void	skip_quote(char *input, size_t *i)
 	}
 }
 
-char	*get_flag(char *input, size_t *i)
+char	*get_flag(char *input, size_t *i, bool replace_dolar)
 {
 	size_t	j;
 	char	*str;
+	char	*tmp;
 
 	j = *i;
 	while (input[*i] && input[*i] != ' ' && !is_opperator(input[*i]))
@@ -51,6 +52,12 @@ char	*get_flag(char *input, size_t *i)
 	str = ft_strndup(input + j, *i - j);
 	if (!str)
 		return (NULL);
+	if (replace_dolar)
+	{
+		tmp = str;
+		str = replace_dollar_in_str(input, get_data(NULL));
+		free(tmp);
+	}
 	str = cut_quote(str);
 	if (!str)
 		return (NULL);
@@ -68,7 +75,7 @@ void	handle_args(char *input, size_t *i, t_token **tokens)
 			(*i)++;
 		if (!input[*i] || is_opperator(input[*i]))
 			return ;
-		flag = get_flag(input, i);
+		flag = get_flag(input, i, true);
 		if (!flag)
 			return ;
 		add_token_to_list(tokens, flag, ARG);
@@ -82,7 +89,7 @@ void	handle_command(char *input, size_t *i, t_token **tokens)
 
 	if (is_opperator(input[*i]))
 		return ;
-	flag = get_flag(input, i);
+	flag = get_flag(input, i, true);
 	if (!flag)
 		return ;
 	add_token_to_list(tokens, flag, CMD);

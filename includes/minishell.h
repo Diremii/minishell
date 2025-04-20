@@ -6,7 +6,7 @@
 /*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/19 19:32:33 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/20 13:21:49 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ void	redirection_file_handling(char *input, t_token *tokens, size_t *i);
 char	*replace_dollar_in_str(char *str, t_data *data);
 char	*path_of(char *cmd, char **env);
 char	*cut_quote(char *str);
-char	*get_flag(char *input, size_t *i);
+char	*get_flag(char *input, size_t *i, bool replace_dolar);
 
 /* COMMAND */
 t_redir	*new_redir(char *content, t_token_type type);
