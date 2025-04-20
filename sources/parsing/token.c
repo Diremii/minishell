@@ -6,7 +6,7 @@
 /*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 11:55:00 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/20 16:07:13 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/20 20:35:51 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ t_token	*add_token_to_list(t_token **head, char *str, t_token_type type)
 	while (current->next)
 		current = current->next;
 	current->next = new_token;
-	new_token->prev = current;
+	current->next->prev = current;
 	return (*head);
 }
 

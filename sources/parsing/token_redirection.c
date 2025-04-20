@@ -6,7 +6,7 @@
 /*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/20 16:13:24 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/20 20:37:21 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,10 @@ void	redirection_file_handling(char *input, t_token *tokens, size_t *i)
 		(*i)++;
 	while (input[size] && is_valid(input[(*i)]))
 		size++;
-	word = get_flag(input, i, true);
+	if (tokens && tokens->type == HEREDOC)
+		word = get_flag(input, i, false);
+	else
+		word = get_flag(input, i, true);
 	if (!word)
 		return ;
 	add_token_to_list(&tokens, word, REDIR);

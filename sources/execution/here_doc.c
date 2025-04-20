@@ -6,7 +6,7 @@
 /*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/20 13:45:55 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/20 20:44:00 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@ static char	*sanitize_line(char *line, char *lim, size_t lim_size)
 
 	if (!line)
 		return (NULL);
+	line[ft_strlen(line) - 1] = 0;
 	if (ft_strncmp(lim, line, lim_size + 1) == 0)
 		return (line);
 	data = get_data(NULL);
@@ -36,7 +37,6 @@ static int	create_here_doc(int fd, char *lim)
 
 	line = NULL;
 	lim_size = ft_strlen(lim);
-	printf("limiter : %s\n", lim);
 	while (1)
 	{
 		ft_printf_fd("here_doc> ", 2);
@@ -47,7 +47,6 @@ static int	create_here_doc(int fd, char *lim)
 			close(fd);
 			return (-1);
 		}
-		line[ft_strlen(line) - 1] = 0;
 		if (ft_strncmp(lim, line, lim_size + 1) == 0)
 			break ;
 		ft_printf_fd("%s\n", fd, line);

@@ -6,7 +6,7 @@
 /*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/20 13:36:15 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/20 16:35:23 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ char	*get_flag(char *input, size_t *i, bool replace_dolar)
 	if (replace_dolar)
 	{
 		tmp = str;
-		str = replace_dollar_in_str(input, get_data(NULL));
+		str = replace_dollar_in_str(str, get_data(NULL));
 		free(tmp);
 	}
 	str = cut_quote(str);
