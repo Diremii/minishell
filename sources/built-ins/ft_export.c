@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 14:23:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/17 17:11:36 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/22 14:47:09 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,12 +16,12 @@ static int	parse_arg(char *str)
 {
 	int	i;
 
-	i = 0;
-	if (!ft_isalpha(str[0]))
+	if (!str || (!ft_isalpha(str[0]) && str[0] != '_'))
 		return (1);
+	i = 1;
 	while (str[i] && str[i] != '=')
 	{
-		if (!ft_isalnum(str[i]))
+		if (!ft_isalnum(str[i]) && str[i] != '_')
 			return (1);
 		i++;
 	}
