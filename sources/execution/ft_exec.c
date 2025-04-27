@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exec.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 13:58:29 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/17 17:00:25 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/23 15:34:00 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ int	single_process(t_data *data)
 	if (data->cmd->cmd && (ft_strcmp(data->cmd->flags[0], "cd\0") == 0
 			|| ft_strcmp(data->cmd->flags[0], "export\0") == 0
 			|| ft_strcmp(data->cmd->flags[0], "exit\0") == 0
-			|| ft_strcmp(data->cmd->flags[0], "echo\0") == 0))
+			|| ft_strcmp(data->cmd->flags[0], "unset\0") == 0))
 	{
 		ft_execve(data->cmd, data, NULL);
 		return (0);

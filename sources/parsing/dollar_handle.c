@@ -6,7 +6,7 @@
 /*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 13:34:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/19 19:32:43 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/23 15:53:30 by sovietguy        ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static int	is_not_valid_char(char c)
 	return (0);
 }
 
-static void	get_all_var(t_list **head, char *str, t_data *data)
+static void	get_all_var(t_list **head, char *str, t_data *data, bool force_convert)
 {
 	t_list	*new;
 	size_t	i;
@@ -51,9 +51,11 @@ static void	get_all_var(t_list **head, char *str, t_data *data)
 
 	i = 0;
 	quote = 0;
+	if (force_convert)
+		quote = '\"';
 	while (str[i])
 	{
-		if (!quote && (str[i] == '\"' || str[i] == '\''))
+		if (!force_convert && !quote && (str[i] == '\"' || str[i] == '\''))
 			quote = str[i];
 		else if (str[i] == quote)
 			quote = 0;
@@ -77,6 +79,7 @@ static char	*lst_to_str(t_list *head)
 	char	*new_str;
 
 	str = ft_strdup("");
+	new_str = NULL;
 	tmp = head;
 	while (tmp)
 	{
@@ -88,15 +91,15 @@ static char	*lst_to_str(t_list *head)
 	return (new_str);
 }
 
-char	*replace_dollar_in_str(char *str, t_data *data)
+char	*replace_dollar_in_str(char *str, t_data *data, bool force_convert)
 {
 	t_list	*head;
 	char	*new_str;
 
-	if (!str || is_empty_string(str))
+	if (!str)
 		return (NULL);
 	head = NULL;
-	get_all_var(&head, str, data);
+	get_all_var(&head, str, data, force_convert);
 	new_str = lst_to_str(head);
 	ft_lstclear(&head, free);
 	if (!new_str)

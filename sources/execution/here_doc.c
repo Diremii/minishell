@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/20 20:44:00 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/27 21:07:53 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-static char	*sanitize_line(char *line, char *lim, size_t lim_size)
+static char	*sanitize_line(char *line, char *lim, bool replace_dollar,
+				size_t lim_size)
 {
 	t_data	*data;
 	char	*new_line;
@@ -20,39 +21,56 @@ static char	*sanitize_line(char *line, char *lim, size_t lim_size)
 	if (!line)
 		return (NULL);
 	line[ft_strlen(line) - 1] = 0;
+	if (!replace_dollar)
+		return (line);
 	if (ft_strncmp(lim, line, lim_size + 1) == 0)
 		return (line);
 	data = get_data(NULL);
-	new_line = replace_dollar_in_str(line, data);
+	new_line = replace_dollar_in_str(line, data, true);
 	free(line);
 	if (!new_line)
 		return (NULL);
 	return (new_line);
 }
 
-static int	create_here_doc(int fd, char *lim)
+static void	write_in_here_doc(int fd, char *lim,
+				bool replace_dollar, size_t lim_size)
 {
-	size_t	lim_size;
 	char	*line;
 
 	line = NULL;
-	lim_size = ft_strlen(lim);
 	while (1)
 	{
 		ft_printf_fd("here_doc> ", 2);
 		line = get_next_line(0);
-		line = sanitize_line(line, lim, lim_size);
-		if (!line)
-		{
-			close(fd);
-			return (-1);
-		}
-		if (ft_strncmp(lim, line, lim_size + 1) == 0)
+		line = sanitize_line(line, lim, replace_dollar, lim_size);
+		if (line && ft_strncmp(lim, line, lim_size + 1) == 0)
 			break ;
-		ft_printf_fd("%s\n", fd, line);
+		if (line)
+			ft_printf_fd("%s\n", fd, line);
+		else
+			ft_printf_fd("\n", fd, line);
 		free(line);
 	}
 	free(line);
+}
+
+static int	create_here_doc(int fd, char *lim)
+{
+	size_t	lim_size;
+	char	*tmp_lim;
+	bool	replace_dollar;
+
+	replace_dollar = true;
+	lim_size = 0;
+	if (ft_strchr(lim, '\'') || ft_strchr(lim, '\"'))
+		replace_dollar = false;
+	tmp_lim = get_flag(lim, &lim_size, false, false);
+	if (!tmp_lim)
+		return (-1);
+	lim_size = ft_strlen(tmp_lim);
+	write_in_here_doc(fd, tmp_lim, replace_dollar, lim_size);
+	free(tmp_lim);
 	return (0);
 }
 
@@ -67,9 +85,17 @@ int	here_doc(char *lim)
 	fd[0] = open(file, O_WRONLY | O_CREAT | O_TRUNC, 0777);
 	if (fd[0] == -1)
 		return (-1);
-	if (create_here_doc(fd[0], lim) == -1)
+	get_data(NULL)->last_pid = fork();
+	if (get_data(NULL)->last_pid == -1)
 		return (-1);
-	close(fd[0]);
+	if (get_data(NULL)->last_pid == 0)
+	{
+		if (create_here_doc(fd[0], lim) == -1)
+			exit(1);
+		close(fd[0]);
+		exit(0);
+	}
+	wait_pid(get_data(NULL));
 	fd[1] = open(file, O_RDONLY, 0777);
 	if (fd[1] == -1)
 		return (-1);
