@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/27 20:42:31 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/28 15:55:33 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ char	*cut_quote(char *str);
 char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote);
 
 /* COMMAND */
-t_redir	*new_redir(char *content, t_token_type type);
+t_redir	*new_redir(char *content, t_token_type type, t_cmd **cmd);
 t_cmd	*new_cmd(char **args);
 void	redir_add_back(t_redir **lst, t_redir *new);
 void	cmd_add_back(t_cmd **lst, t_cmd *new);
@@ -59,6 +59,7 @@ int		get_command(t_token *tokens, t_data *data);
 int		add_cmd(t_cmd **cmd, t_data *data);
 int		add_out(t_cmd **cmd, t_token **current);
 int		add_in(t_cmd **cmd, t_token **current);
+int		here_doc(char *lim, t_cmd **cmd);
 
 /* BUILT-INS */
 void	ft_cd(t_data *data, char **args);
@@ -73,13 +74,13 @@ void	ft_pwd(void);
 void	ft_execve(t_cmd *cmd, t_data *data, int p_fd[2]);
 void	close_fd(int fd[2]);
 void	close_all(t_redir **redir);
+void	free_n_close(int fd, void *ptr);
 void	wait_all_pid(t_data *data);
 void	wait_pid(t_data *data);
 int		execute_fork(t_cmd *cmd, t_data *data);
 int		ft_exec(t_data *data);
 int		single_process(t_data *data);
 int		multi_cmd(t_data *data);
-int		here_doc(char *lim);
 int		redir_out(t_cmd **cmd);
 int		redir_in(t_cmd **cmd);
 

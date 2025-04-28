@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 13:21:08 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/10 11:32:59 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/28 15:54:39 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,4 +31,11 @@ void	close_all(t_redir **redir)
 			close(current->fd);
 		current = current->next;
 	}
+}
+
+void	free_n_close(int fd, void *ptr)
+{
+	if (fd != -1)
+		close(fd);
+	free(ptr);
 }

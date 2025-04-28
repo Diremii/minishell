@@ -3,23 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   typing.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/04 17:18:29 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/17 13:27:36 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 15:44:32 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-static int	add_redir(t_token **tokens, t_redir **redir)
+static int	add_redir(t_token **tokens, t_redir **redir, t_cmd **cmd)
 {
 	t_redir	*new;
 
 	new = NULL;
 	if ((*tokens) && (*tokens)->next)
 	{
-		new = new_redir((*tokens)->next->str, (*tokens)->type);
+		new = new_redir((*tokens)->next->str, (*tokens)->type, cmd);
 		if (!new)
 		{
 			redir_clear(redir);
@@ -37,7 +37,7 @@ int	add_in(t_cmd **cmd, t_token **current)
 	if (current && *current
 		&& ((*current)->type == HEREDOC || (*current)->type == IN))
 	{
-		if (add_redir(current, &(*cmd)->redir_in))
+		if (add_redir(current, &(*cmd)->redir_in, cmd))
 		{
 			cmd_clear(cmd);
 			return (1);
@@ -51,7 +51,7 @@ int	add_out(t_cmd **cmd, t_token **current)
 	if (current && *current
 		&& ((*current)->type == APPEND || (*current)->type == OUT))
 	{
-		if (add_redir(current, &(*cmd)->redir_out))
+		if (add_redir(current, &(*cmd)->redir_out, cmd))
 		{
 			cmd_clear(cmd);
 			return (1);

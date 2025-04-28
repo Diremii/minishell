@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/27 20:54:43 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/28 18:00:13 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	handle_command(char *input, size_t *i, t_token **tokens)
 {
 	char	*flag;
 
-	if (is_opperator(input[*i]))
+	if (is_opperator(input[*i]) || input[*i] == '\0')
 		return ;
 	flag = get_flag(input, i, true, false);
 	if (!flag)

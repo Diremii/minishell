@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_redirection.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/23 15:33:55 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/28 11:51:59 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,14 +22,18 @@ static bool	is_valid(char c)
 void	redirection_file_handling(char *input, t_token *tokens, size_t *i)
 {
 	size_t	size;
+	t_token	*last_token;
 	char	*word;
 
 	size = (*i);
+	last_token = tokens;
 	while (input[(*i)] == ' ' || input[(*i)] == '\t')
 		(*i)++;
 	while (input[size] && is_valid(input[(*i)]))
 		size++;
-	if (tokens && tokens->type == HEREDOC)
+	while (last_token && last_token->next)
+		last_token = last_token->next;
+	if (last_token && last_token->type == HEREDOC)
 		word = get_flag(input, i, false, true);
 	else
 		word = get_flag(input, i, true, false);

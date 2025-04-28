@@ -18,12 +18,12 @@ MY_SOURCES+=sources/command_handling/create_command.c \
 			sources/command_handling/create_redirection.c \
 			sources/command_handling/get_command.c \
 			sources/command_handling/typing.c \
+			sources/command_handling/here_doc.c \
 
 MY_SOURCES+=sources/execution/close.c \
 			sources/execution/ft_exec.c \
 			sources/execution/multi_cmd.c \
 			sources/execution/ft_wait.c \
-			sources/execution/here_doc.c \
 			sources/execution/redirect.c \
 
 MY_SOURCES+=sources/built-ins/ft_cd.c \
