@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_command.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 11:55:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/17 19:01:41 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/28 15:12:03 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	check_is_dir(char *path)
 	{
 		error_msg(ERR_NO_FILE, path);
 		return (1);
-	}	
+	}
 	return (0);
 }
 

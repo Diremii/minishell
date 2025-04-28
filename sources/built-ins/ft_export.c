@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 14:23:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 15:08:39 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 15:17:08 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,14 +18,15 @@ static void	print_envp(char **envp)
 	char	*sub;
 
 	i = 0;
-
 	while (envp[i])
 	{
 		if (ft_strchr(envp[i], '='))
 		{
-			sub = ft_strndup(envp[i], ft_strlen(envp[i]) - ft_strlen(ft_strchr(envp[i], '=')) + 1);
+			sub = ft_strndup(envp[i], ft_strlen(envp[i]) - \
+				ft_strlen(ft_strchr(envp[i], '=')) + 1);
 			if (ft_strncmp(envp[i], "_=", 2))
-				printf("%s%s\"%s\"\n", "declare -x ", sub, ft_strchr(envp[i], '=') + 1);
+				printf("%s%s\"%s\"\n", "declare -x ", sub,
+					ft_strchr(envp[i], '=') + 1);
 			free(sub);
 		}
 		else
@@ -58,11 +59,12 @@ static void	sort_envp(char **envp)
 	}
 }
 
-static int	update_env_var(char **envp, const char *new_var, char *key_new_var, int i)
+static int	update_env_var(char **envp, const char *new_var,
+	char *key_new_var, int i)
 {
 	char	*key_envp;
 
-	key_envp = getenvkey(envp[i]);
+	key_envp = get_env_key(envp[i]);
 	if (!strcmp(key_new_var, key_envp))
 	{
 		if (!ft_strchr((char *)new_var, '=') && ft_strchr(envp[i], '='))
@@ -86,7 +88,7 @@ static void	set_env_var(t_data *data, const char *new_var)
 	int		modified;
 
 	i = 0;
-	key_new_var = getenvkey((char *)new_var);
+	key_new_var = get_env_key((char *)new_var);
 	while (data->envp[i])
 	{
 		modified = update_env_var(data->envp, new_var, key_new_var, i);
@@ -132,4 +134,3 @@ void	ft_export(t_data *data, char **args)
 	if (size_of_list(args) == 1)
 		print_envp(data->envp);
 }
-

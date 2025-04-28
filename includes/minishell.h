@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 14:37:01 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 15:12:43 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,7 @@ void	exit_error(char *str, int exit_code);
 void	setup_signals(void);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 int		ft_strccmp(char *s1, char *s2, char c);
-char	*getenvkey(char *s);
+char	*get_env_key(char *s);
 
 /* FREE */
 void	free_tab(char **list);

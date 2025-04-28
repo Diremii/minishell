@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dollar_handle.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 13:34:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/23 15:53:30 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/28 15:17:40 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,8 @@ static int	is_not_valid_char(char c)
 	return (0);
 }
 
-static void	get_all_var(t_list **head, char *str, t_data *data, bool force_convert)
+static void	get_all_var(t_list **head, char *str,
+	t_data *data, bool force_convert)
 {
 	t_list	*new;
 	size_t	i;

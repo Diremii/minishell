@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:51:04 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 14:43:41 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 15:18:00 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,17 +59,17 @@ size_t	size_of_list(char **list)
 	return (i);
 }
 
-char	*getenvkey(char *s) 
+char	*get_env_key(char *s)
 {
 	size_t	i;
 	char	*res;
-	
+
 	i = 0;
 	while (s[i] && s[i] != '=')
 		i++;
 	res = malloc(i + 1);
 	if (!res)
 		return (NULL);
-	ft_strlcpy(res, s, i + 1 );
+	ft_strlcpy(res, s, i + 1);
 	return (res);
 }

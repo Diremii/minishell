@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:15:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 11:34:48 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 15:10:14 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,12 +63,6 @@ static int	handle_input(t_data *data, char **input)
 		return (0);
 	data->tokens = init_token(*input, data);
 	add_to_history(&data->history, *input);
-	t_token *tmp = data->tokens;
-	while (tmp)
-	{
-		printf("Token: [%s] - Type: [%d]\n", tmp->str, tmp->type);
-		tmp = tmp->next;
-	}	
 	return (1);
 }
 
