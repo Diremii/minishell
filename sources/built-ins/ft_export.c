@@ -6,34 +6,19 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 14:23:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/22 14:47:09 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 15:08:39 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-static int	parse_arg(char *str)
-{
-	int	i;
-
-	if (!str || (!ft_isalpha(str[0]) && str[0] != '_'))
-		return (1);
-	i = 1;
-	while (str[i] && str[i] != '=')
-	{
-		if (!ft_isalnum(str[i]) && str[i] != '_')
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
 static void	print_envp(char **envp)
 {
-	int	i;
+	int		i;
 	char	*sub;
 
 	i = 0;
+
 	while (envp[i])
 	{
 		if (ft_strchr(envp[i], '='))
@@ -51,9 +36,9 @@ static void	print_envp(char **envp)
 
 static void	sort_envp(char **envp)
 {
-	char *tmp;
-	int i;
-	int j;
+	char	*tmp;
+	int		i;
+	int		j;
 
 	i = 0;
 	while (envp[i])
@@ -73,28 +58,46 @@ static void	sort_envp(char **envp)
 	}
 }
 
+static int	update_env_var(char **envp, const char *new_var, char *key_new_var, int i)
+{
+	char	*key_envp;
+
+	key_envp = getenvkey(envp[i]);
+	if (!strcmp(key_new_var, key_envp))
+	{
+		if (!ft_strchr((char *)new_var, '=') && ft_strchr(envp[i], '='))
+		{
+			free(key_envp);
+			return (0);
+		}
+		free(envp[i]);
+		envp[i] = ft_strdup((char *)new_var);
+		free(key_envp);
+		return (1);
+	}
+	free(key_envp);
+	return (0);
+}
+
 static void	set_env_var(t_data *data, const char *new_var)
 {
 	int		i;
-	size_t	len;
+	char	*key_new_var;
+	int		modified;
 
-	if (ft_strchr(new_var, '='))
-		len = ft_strchr(new_var, '=') - new_var;
-	else
-		len = ft_strlen(new_var);
 	i = 0;
+	key_new_var = getenvkey((char *)new_var);
 	while (data->envp[i])
 	{
-		if (!ft_strncmp(data->envp[i], new_var, len))
+		modified = update_env_var(data->envp, new_var, key_new_var, i);
+		if (modified)
 		{
-			if (!ft_strchr((char *)new_var, '=') && ft_strchr(data->envp[i], '='))
-				return ;
-			free(data->envp[i]);
-			data->envp[i] = ft_strdup((char *)new_var);
+			free(key_new_var);
 			return ;
 		}
 		i++;
 	}
+	free(key_new_var);
 	data->envp = expand_alloc(data->envp, i, i + 2);
 	if (!data->envp)
 		return ;
@@ -104,12 +107,24 @@ static void	set_env_var(t_data *data, const char *new_var)
 
 void	ft_export(t_data *data, char **args)
 {
+	int	i;
+
 	if (size_of_list(args) == 2)
 	{
-		if (parse_arg(args[1]))
+		if (!args[1] || (!ft_isalpha(args[1][0]) && args[1][0] != '_'))
 		{
 			ft_printf_fd(ERR_ID, 2, MINISHELL, args[1]);
 			return ;
+		}
+		i = 1;
+		while (args[1][i] && args[1][i] != '=')
+		{
+			if (!ft_isalnum(args[1][i]) && args[1][i] != '_')
+			{
+				ft_printf_fd(ERR_ID, 2, MINISHELL, args[1]);
+				return ;
+			}
+			i++;
 		}
 		set_env_var(data, args[1]);
 	}
@@ -117,3 +132,4 @@ void	ft_export(t_data *data, char **args)
 	if (size_of_list(args) == 1)
 		print_envp(data->envp);
 }
+
