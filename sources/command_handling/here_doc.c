@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/28 11:28:01 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 18:13:00 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ static void	write_in_here_doc(int fd, char *lim,
 	free(line);
 }
 
-static int	create_here_doc(int fd, char *lim)
+static int	create_here_doc(int fd, char *lim, t_cmd **cmd)
 {
 	size_t	lim_size;
 	char	*tmp_lim;
@@ -64,22 +64,25 @@ static int	create_here_doc(int fd, char *lim)
 	replace_dollar = true;
 	lim_size = 0;
 	if (ft_strchr(lim, '\'') || ft_strchr(lim, '\"'))
-	{
-		printf("test\n");
 		replace_dollar = false;
-	}
-	else
-		printf("%s\n", lim);
 	tmp_lim = get_flag(lim, &lim_size, false, false);
 	if (!tmp_lim)
+	{
+		clear_all(get_data(NULL), NULL);
+		free_all(get_data(NULL));
+		cmd_clear(cmd);
 		return (-1);
+	}
 	lim_size = ft_strlen(tmp_lim);
 	write_in_here_doc(fd, tmp_lim, replace_dollar, lim_size);
 	free(tmp_lim);
+	clear_all(get_data(NULL), NULL);
+	free_all(get_data(NULL));
+	cmd_clear(cmd);
 	return (0);
 }
 
-int	here_doc(char *lim)
+int	here_doc(char *lim, t_cmd **cmd)
 {
 	int		fd[2];
 	char	*file;
@@ -95,7 +98,7 @@ int	here_doc(char *lim)
 		return (-1);
 	if (get_data(NULL)->last_pid == 0)
 	{
-		if (create_here_doc(fd[0], lim) == -1)
+		if (create_here_doc(fd[0], lim, cmd) == -1)
 			exit(1);
 		close(fd[0]);
 		exit(0);

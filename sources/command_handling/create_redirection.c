@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   create_redirection.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/04 15:56:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/17 14:01:49 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 15:58:15 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,11 @@ static void	redir_add_front(t_redir **lst, t_redir *new)
 		(*lst)->next->prev = *lst;
 }
 
-static int	open_fd(char *content, t_token_type type)
+static int	open_fd(char *content, t_token_type type, t_cmd **cmd)
 {
 	if (type == HEREDOC)
 	{
-		return (here_doc(content));
+		return (here_doc(content, cmd));
 	}
 	else if (type == IN)
 	{
@@ -42,18 +42,20 @@ static int	open_fd(char *content, t_token_type type)
 	return (-1);
 }
 
-t_redir	*new_redir(char *content, t_token_type type)
+t_redir	*new_redir(char *content, t_token_type type, t_cmd **cmd)
 {
 	t_redir	*redir;
 	char	*dup;
+	int		fd;
 
+	fd = open_fd(content, type, cmd);
 	redir = (t_redir *)ft_calloc(1, sizeof(t_redir));
 	if (!redir)
-		return (NULL);
+		return (free_n_close(fd, NULL), NULL);
+	redir->fd = fd;
 	dup = ft_strdup(content);
 	if (!dup)
-		return (free(redir), NULL);
-	redir->fd = open_fd(content, type);
+		return (free_n_close(redir->fd, (void *)redir), NULL);
 	redir->type = type;
 	redir->limiter = NULL;
 	redir->here_doc = 0;

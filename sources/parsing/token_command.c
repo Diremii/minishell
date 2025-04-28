@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_command.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 11:43:58 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 18:11:46 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	handle_command(char *input, size_t *i, t_token **tokens)
 {
 	char	*flag;
 
-	if (is_opperator(input[*i]))
+	if (is_opperator(input[*i]) || input[*i] == '\0')
 		return ;
 	flag = get_flag(input, i, true, false);
 	if (!flag)

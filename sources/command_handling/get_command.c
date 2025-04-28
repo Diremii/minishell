@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_command.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 15:15:53 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/17 13:27:36 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/28 17:54:39 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,6 @@ int	add_arg(t_token **tokens, t_cmd **cmd)
 
 int	sort_cmd(t_token **current, t_cmd **cmd, t_data *data)
 {
-	t_redir	*redir;
-
 	while (*current && (*current)->type != PIPE)
 	{
 		if (add_in(cmd, current))
@@ -50,7 +48,6 @@ int	sort_cmd(t_token **current, t_cmd **cmd, t_data *data)
 		{
 			free_tab((*cmd)->flags);
 			free((*cmd)->cmd);
-			redir_clear(&redir);
 			return (1);
 		}
 		if (add_out(cmd, current))
