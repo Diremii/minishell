@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 16:32:51 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 17:28:16 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,6 +83,7 @@ static int	create_here_doc(int fd, char *lim, t_cmd **cmd)
 	clear_all(get_data(NULL), NULL);
 	free_all(get_data(NULL));
 	cmd_clear(cmd);
+	close(fd);
 	return (0);
 }
 
