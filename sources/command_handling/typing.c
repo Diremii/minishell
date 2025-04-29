@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/04 17:18:29 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/28 15:44:32 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 18:27:00 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,10 @@
 static int	add_redir(t_token **tokens, t_redir **redir, t_cmd **cmd)
 {
 	t_redir	*new;
+	int		ret;
 
 	new = NULL;
+	ret = 0;
 	if ((*tokens) && (*tokens)->next)
 	{
 		new = new_redir((*tokens)->next->str, (*tokens)->type, cmd);
@@ -25,39 +27,61 @@ static int	add_redir(t_token **tokens, t_redir **redir, t_cmd **cmd)
 			redir_clear(redir);
 			return (1);
 		}
+		if (new->fd == -1)
+			ret = 2;
 		redir_add_back(redir, new);
 		if ((*tokens)->next)
 			*tokens = (*tokens)->next->next;
 	}
-	return (0);
+	return (ret);
 }
 
-int	add_in(t_cmd **cmd, t_token **current)
+int	add_in(t_cmd **cmd, t_token **current, int skip)
 {
+	int	ret;
+
+	ret = 0;
 	if (current && *current
 		&& ((*current)->type == HEREDOC || (*current)->type == IN))
 	{
-		if (add_redir(current, &(*cmd)->redir_in, cmd))
+		if (skip)
+		{
+			if ((*current)->next)
+				(*current) = (*current)->next->next;
+			return (0);
+		}
+		ret = add_redir(current, &(*cmd)->redir_in, cmd);
+		if (ret == 1)
 		{
 			cmd_clear(cmd);
 			return (1);
 		}
 	}
-	return (0);
+	return (ret);
 }
 
-int	add_out(t_cmd **cmd, t_token **current)
+int	add_out(t_cmd **cmd, t_token **current, int skip)
 {
+	int	ret;
+
+	ret = 0;
 	if (current && *current
 		&& ((*current)->type == APPEND || (*current)->type == OUT))
 	{
-		if (add_redir(current, &(*cmd)->redir_out, cmd))
+		if (skip)
+		{
+			if ((*current)->next)
+				(*current) = (*current)->next->next;
+			return (0);
+		}
+		ret = add_redir(current, &(*cmd)->redir_out, cmd);
+		if (ret == 1)
 		{
 			cmd_clear(cmd);
 			return (1);
 		}
 	}
-	return (0);
+	return (ret);
 }
 
 int	add_cmd(t_cmd **cmd, t_data *data)

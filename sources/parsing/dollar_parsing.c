@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dollar_parsing.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 18:20:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/23 15:33:57 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/29 18:42:08 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ static char	*cut_name(char *str)
 	if (str[0] == '?')
 		return (ft_strdup("?"));
 	while (str[i] && !(str[i] >= '\a' && str[i] <= '\v') && str[i] != '$'
-		&& str[i] != '\"' && str[i] != ']')
+		&& str[i] != '\"' && str[i] != '\'' && str[i] != ']')
 		i++;
 	name = ft_strndup(str, i);
 	return (name);

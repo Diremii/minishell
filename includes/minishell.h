@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/29 16:35:28 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 18:27:43 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,8 +59,8 @@ void	redir_add_back(t_redir **lst, t_redir *new);
 void	cmd_add_back(t_cmd **lst, t_cmd *new);
 int		get_command(t_token *tokens, t_data *data);
 int		add_cmd(t_cmd **cmd, t_data *data);
-int		add_out(t_cmd **cmd, t_token **current);
-int		add_in(t_cmd **cmd, t_token **current);
+int		add_out(t_cmd **cmd, t_token **current, int skip);
+int		add_in(t_cmd **cmd, t_token **current, int skip);
 int		here_doc(char *lim, t_cmd **cmd);
 
 /* BUILT-INS */

@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 18:11:46 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 18:48:50 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,20 +19,31 @@ static int	is_opperator(char c)
 	return (0);
 }
 
-static void	skip_quote(char *input, size_t *i)
+static char	*get_str(char *input, size_t *i, size_t j)
 {
-	if (input[*i] == '\"')
+	char	*str;
+
+	str = NULL;
+	while (input[*i] && input[*i] != ' ' && !is_opperator(input[*i]))
 	{
-		(*i)++;
-		while (input[*i] && input[*i] != '\"')
+		if (input[*i] == '\"')
+		{
 			(*i)++;
-	}
-	else if (input[*i] == '\'')
-	{
-		(*i)++;
-		while (input[*i] && input[*i] != '\'')
+			while (input[*i] && input[*i] != '\"')
+				(*i)++;
+		}
+		else if (input[*i] == '\'')
+		{
 			(*i)++;
+			while (input[*i] && input[*i] != '\'')
+				(*i)++;
+		}
+		if (input[*i] == '\0')
+			return (ft_strndup(input + j, *i - j));
+		(*i)++;
 	}
+	str = ft_strndup(input + j, *i - j);
+	return (str);
 }
 
 char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote)
@@ -42,14 +53,12 @@ char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote)
 	char	*tmp;
 
 	j = *i;
-	while (input[*i] && input[*i] != ' ' && !is_opperator(input[*i]))
+	str = get_str(input, i, j);
+	if (str && str[0] == '\0')
 	{
-		skip_quote(input, i);
-		if (input[*i] == '\0')
-			return (ft_strndup(input + j, *i - j));
-		(*i)++;
+		free(str);
+		return (NULL);
 	}
-	str = ft_strndup(input + j, *i - j);
 	if (!str)
 		return (NULL);
 	if (replace_dolar)
