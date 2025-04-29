@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cd.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 10:58:17 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/17 17:04:19 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:02:51 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static void	update_oldpwd(t_data *data)
 	{
 		if (!ft_strncmp(data->envp[i], "OLDPWD=", 7))
 		{
+			free(data->envp[i]);
 			data->envp[i] = ft_strjoin("OLDPWD=", cwd);
 			free(cwd);
 			return ;
@@ -47,6 +48,7 @@ static void	update_pwd(t_data *data)
 	{
 		if (!ft_strncmp(data->envp[i], "PWD=", 4))
 		{
+			free(data->envp[i]);
 			data->envp[i] = ft_strjoin("PWD=", cwd);
 			free(cwd);
 			return ;
