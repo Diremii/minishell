@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 13:28:42 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 16:21:13 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 17:15:46 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,9 +74,12 @@ static int	do_pipe(t_cmd **cmd, t_data *data)
 
 static int	last_process(t_cmd **cmd, t_data *data)
 {
-	if (data->cmd->cmd && (ft_strcmp(data->cmd->flags[0], "cd\0") == 0
-			|| ft_strcmp(data->cmd->flags[0], "export\0") == 0))
-		return (ft_execve(data->cmd, data, NULL), 0);
+	if ((*cmd)->cmd && (ft_strcmp((*cmd)->flags[0], "cd\0") == 0
+			|| ft_strcmp((*cmd)->flags[0], "export\0") == 0))
+	{
+		ft_execve((* cmd), data, NULL);
+		return (0);
+	}
 	execute_fork(*cmd, data);
 	close(0);
 	wait_all_pid(data);
