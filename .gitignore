@@ -14,7 +14,7 @@
 minishell
 
 # valgrind
-*.supp
+*.log
 
 # test
 *.txt
