@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 18:12:36 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 13:55:24 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,9 +94,10 @@ size_t	size_of_list(char **list);
 size_t	cmdsize(t_cmd *cmds);
 void	exit_error(char *str, int exit_code);
 void	setup_signals(void);
+void	sig_int_handler(int sig);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
-int		ft_strccmp(char *s1, char *s2, char c);
 char	*get_env_key(char *s);
+int		ft_strccmp(char *s1, char *s2, char c);
 
 /* FREE */
 void	free_tab(char **list);

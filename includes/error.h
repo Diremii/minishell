@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 11:45:51 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 12:20:10 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 14:49:26 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@
 # define ERR_ID "%s`%s': not a not a valid identifier\n"
 # define ERR_HOME "%sHOME no set\n"
 # define ERR_IS_DIR "%s%s: is a directory\n"
-# define ERR_HERE_DOC "\n%swarning: here-document at line %d\
+# define ERR_HERE_DOC "%swarning: here-document at line %d\
  delimited by end-of-file (wanted `%s')\n"
 
 int		error_msg(char *msg, char *error);

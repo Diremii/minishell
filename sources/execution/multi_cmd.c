@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   multi_cmd.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 13:28:42 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/17 17:00:47 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/29 14:01:10 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,6 +89,8 @@ int	multi_cmd(t_data *data)
 	t_cmd	*cmd;
 
 	cmd = data->cmd;
+	if (g_signal_pid)
+		return (0);
 	check_all_access(cmd);
 	if (cmdsize(data->cmd) <= 1)
 	{

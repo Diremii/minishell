@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 13:48:00 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 14:53:44 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ static char	*sanitize_line(char *line, char *lim, bool replace_dollar,
 		return (NULL);
 	if (line[0] == '\n' && line[1] == '\0')
 		return (line);
-	line[ft_strlen(line) - 1] = 0;
 	if (!replace_dollar)
 		return (line);
 	if (ft_strncmp(lim, line, lim_size + 1) == 0)
@@ -45,8 +44,7 @@ static void	write_in_here_doc(int fd, char *lim,
 	num_line = 0;
 	while (1)
 	{
-		ft_printf_fd("here_doc> ", 2);
-		line = get_next_line(0);
+		line = readline("here_doc> ");
 		num_line++;
 		line = sanitize_line(line, lim, replace_dollar, lim_size);
 		if (!line || ft_strncmp(lim, line, lim_size + 1) == 0)
@@ -88,12 +86,28 @@ static int	create_here_doc(int fd, char *lim, t_cmd **cmd)
 	return (0);
 }
 
+static void	heredoc_child_process(int fd, char *lim, t_cmd **cmd)
+{
+	signal(SIGINT, SIG_DFL);
+	signal(SIGQUIT, SIG_IGN);
+	if (create_here_doc(fd, lim, cmd) == -1)
+	{
+		close(fd);
+		exit(1);
+	}
+	close(fd);
+	exit(0);
+}
+
 int	here_doc(char *lim, t_cmd **cmd)
 {
 	int		fd[2];
 	char	*file;
 
 	file = "./.nfs0000000000";
+	if (g_signal_pid == 130)
+		return (-1);
+	g_signal_pid = 1;
 	if (access(file, F_OK) != -1)
 		unlink(file);
 	fd[0] = open(file, O_WRONLY | O_CREAT | O_TRUNC, 0777);
@@ -103,17 +117,12 @@ int	here_doc(char *lim, t_cmd **cmd)
 	if (get_data(NULL)->last_pid == -1)
 		return (-1);
 	if (get_data(NULL)->last_pid == 0)
-	{
-		signal(SIGINT, SIG_DFL);
-		if (create_here_doc(fd[0], lim, cmd) == -1)
-			exit(1);
-		close(fd[0]);
-		exit(0);
-	}
+		heredoc_child_process(fd[0], lim, cmd);
 	wait_pid(get_data(NULL));
 	fd[1] = open(file, O_RDONLY, 0777);
 	if (fd[1] == -1)
 		return (-1);
 	unlink(file);
+	g_signal_pid = 0;
 	return (fd[1]);
 }

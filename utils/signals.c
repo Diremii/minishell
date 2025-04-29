@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   signals.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 11:17:07 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/17 14:51:00 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/29 14:14:21 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,8 @@ static void	handle_signal(int sig)
 		rl_on_new_line();
 		rl_redisplay();
 	}
+	else if (sig == SIGINT)
+		g_signal_pid = 130;
 }
 
 void	setup_signals(void)
