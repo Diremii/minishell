@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 12:13:44 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 13:48:00 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,7 @@ int	here_doc(char *lim, t_cmd **cmd)
 		return (-1);
 	if (get_data(NULL)->last_pid == 0)
 	{
+		signal(SIGINT, SIG_DFL);
 		if (create_here_doc(fd[0], lim, cmd) == -1)
 			exit(1);
 		close(fd[0]);
