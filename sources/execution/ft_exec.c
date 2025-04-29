@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 13:58:29 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/28 18:07:57 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 15:22:22 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	ft_execve(t_cmd *cmd, t_data *data, int p_fd[2])
 		free_tab(data->envp);
 		clear_all(data, NULL);
 		free(data);
-		exit(1);
+		exit(0);
 	}
 	if (is_built_ins(cmd, data))
 		return ;

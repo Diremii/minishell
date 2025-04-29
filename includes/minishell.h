@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/29 15:19:38 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/29 16:35:28 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@
 # include "struct.h"
 
 extern int	g_signal_pid;
+
+# define HEREDOC_FILE	"/tmp/.heredoc"
 
 /* HISTORY */
 void	init_history(t_history *history);
@@ -95,7 +97,7 @@ size_t	size_of_list(char **list);
 size_t	cmdsize(t_cmd *cmds);
 void	exit_error(char *str, int exit_code);
 void	setup_signals(void);
-void	sig_int_handler(int sig);
+void	here_doc_sig(int sig);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
 int		ft_strccmp(char *s1, char *s2, char c);

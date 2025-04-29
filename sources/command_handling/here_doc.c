@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 14:53:44 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 16:32:51 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,43 +86,42 @@ static int	create_here_doc(int fd, char *lim, t_cmd **cmd)
 	return (0);
 }
 
-static void	heredoc_child_process(int fd, char *lim, t_cmd **cmd)
+static void	heredoc_process(int fd, char *lim, t_cmd **cmd)
 {
-	signal(SIGINT, SIG_DFL);
-	signal(SIGQUIT, SIG_IGN);
-	if (create_here_doc(fd, lim, cmd) == -1)
+	get_data(NULL)->last_pid = fork();
+	if (get_data(NULL)->last_pid == -1)
+		unlink(HEREDOC_FILE);
+	if (get_data(NULL)->last_pid == 0)
 	{
-		close(fd);
-		exit(1);
+		signal(SIGINT, SIG_DFL);
+		signal(SIGQUIT, SIG_IGN);
+		if (create_here_doc(fd, lim, cmd) == -1)
+			exit(EXIT_FAILURE);
+		exit(0);
 	}
+	wait_pid(get_data(NULL));
+	if (get_data(NULL)->exit_status)
+		unlink(HEREDOC_FILE);
 	close(fd);
-	exit(0);
 }
 
 int	here_doc(char *lim, t_cmd **cmd)
 {
 	int		fd[2];
-	char	*file;
-
-	file = "./.nfs0000000000";
+	
 	if (g_signal_pid == 130)
 		return (-1);
 	g_signal_pid = 1;
-	if (access(file, F_OK) != -1)
-		unlink(file);
-	fd[0] = open(file, O_WRONLY | O_CREAT | O_TRUNC, 0777);
+	if (access(HEREDOC_FILE, F_OK) != -1)
+		unlink(HEREDOC_FILE);
+	fd[0] = open(HEREDOC_FILE, O_WRONLY | O_CREAT | O_TRUNC, 0777);
 	if (fd[0] == -1)
 		return (-1);
-	get_data(NULL)->last_pid = fork();
-	if (get_data(NULL)->last_pid == -1)
-		return (-1);
-	if (get_data(NULL)->last_pid == 0)
-		heredoc_child_process(fd[0], lim, cmd);
-	wait_pid(get_data(NULL));
-	fd[1] = open(file, O_RDONLY, 0777);
+	heredoc_process(fd[0], lim, cmd);
+	fd[1] = open(HEREDOC_FILE, O_RDONLY, 0777);
 	if (fd[1] == -1)
 		return (-1);
-	unlink(file);
+	unlink(HEREDOC_FILE);
 	g_signal_pid = 0;
 	return (fd[1]);
 }
