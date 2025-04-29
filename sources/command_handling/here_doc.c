@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/28 18:13:00 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 12:13:44 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@ static char	*sanitize_line(char *line, char *lim, bool replace_dollar,
 
 	if (!line)
 		return (NULL);
+	if (line[0] == '\n' && line[1] == '\0')
+		return (line);
 	line[ft_strlen(line) - 1] = 0;
 	if (!replace_dollar)
 		return (line);
@@ -37,19 +39,23 @@ static void	write_in_here_doc(int fd, char *lim,
 				bool replace_dollar, size_t lim_size)
 {
 	char	*line;
+	size_t	num_line;
 
 	line = NULL;
+	num_line = 0;
 	while (1)
 	{
 		ft_printf_fd("here_doc> ", 2);
 		line = get_next_line(0);
+		num_line++;
 		line = sanitize_line(line, lim, replace_dollar, lim_size);
-		if (line && ft_strncmp(lim, line, lim_size + 1) == 0)
+		if (!line || ft_strncmp(lim, line, lim_size + 1) == 0)
+		{
+			if (!line)
+				ft_printf_fd(ERR_HERE_DOC, 2, MINISHELL_W, num_line, lim);
 			break ;
-		if (line)
-			ft_printf_fd("%s\n", fd, line);
-		else
-			ft_printf_fd("\n", fd, line);
+		}
+		ft_printf_fd("%s\n", fd, line);
 		free(line);
 	}
 	free(line);
