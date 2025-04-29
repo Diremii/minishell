@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 14:23:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 15:17:08 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/29 15:19:14 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ static int	update_env_var(char **envp, const char *new_var,
 	return (0);
 }
 
-static void	set_env_var(t_data *data, const char *new_var)
+void	set_env_var(t_data *data, const char *new_var)
 {
 	int		i;
 	char	*key_new_var;

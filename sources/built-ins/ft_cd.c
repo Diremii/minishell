@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cd.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 10:58:17 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/29 15:02:51 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/29 15:21:39 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,48 +14,34 @@
 
 static void	update_oldpwd(t_data *data)
 {
-	int		i;
 	char	*cwd;
+	char	*var;
 
-	i = 0;
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
 		return ;
-	while (data->envp[i])
-	{
-		if (!ft_strncmp(data->envp[i], "OLDPWD=", 7))
-		{
-			free(data->envp[i]);
-			data->envp[i] = ft_strjoin("OLDPWD=", cwd);
-			free(cwd);
-			return ;
-		}
-		i++;
-	}
+	var = ft_strjoin("OLDPWD=", cwd);
 	free(cwd);
+	if (!var)
+		return ;
+	set_env_var(data, var);
+	free(var);
 }
 
 static void	update_pwd(t_data *data)
 {
-	int		i;
 	char	*cwd;
+	char	*var;
 
-	i = 0;
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
 		return ;
-	while (data->envp[i])
-	{
-		if (!ft_strncmp(data->envp[i], "PWD=", 4))
-		{
-			free(data->envp[i]);
-			data->envp[i] = ft_strjoin("PWD=", cwd);
-			free(cwd);
-			return ;
-		}
-		i++;
-	}
+	var = ft_strjoin("PWD=", cwd);
 	free(cwd);
+	if (!var)
+		return ;
+	set_env_var(data, var);
+	free(var);
 }
 
 static int	change_directory_to_home(char *home)
