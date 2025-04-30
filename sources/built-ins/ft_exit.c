@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 15:05:05 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/17 15:47:52 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/30 14:59:59 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,11 +57,6 @@ void	ft_exit(t_data *data, char **args)
 		ft_printf_fd("exit\n", 1);
 	if (size_of_list(args) <= 1)
 		exit(0);
-	if (size_of_list(args) > 2)
-	{
-		ft_printf_fd("%sexit: too many arguments\n", 2, MINISHELL);
-		return ;
-	}
 	err = !is_valid(args[1]);
 	very_big = ft_ato128(args[1]);
 	if (err || very_big > LLONG_MAX || very_big < LLONG_MIN)
@@ -69,6 +64,12 @@ void	ft_exit(t_data *data, char **args)
 		ft_printf_fd("%sexit: %s: numeric argument required\n", 2,
 			MINISHELL, args[1]);
 		exit(2);
+	}
+	if (size_of_list(args) > 2)
+	{
+		ft_printf_fd("%sexit: too many arguments\n", 2, MINISHELL);
+		data->exit_status = 1;
+		return ;
 	}
 	exit_code = (unsigned char)very_big;
 	exit(exit_code);
