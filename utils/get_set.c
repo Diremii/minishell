@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 12:27:01 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/17 12:30:20 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 17:32:01 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,4 +36,30 @@ t_data	*get_data(t_history *history)
 	if (!data)
 		data = set_data(history);
 	return (data);
+}
+
+void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear)
+{
+	static int		keep_fd = -1;
+	static t_cmd	*keep_cmd = NULL;
+	static char		*keep_str = NULL;
+
+	if (fd != -1)
+		keep_fd = fd;
+	if (cmd && *cmd)
+		keep_cmd = *cmd;
+	if (str)
+		keep_str = str;
+	if (clear)
+	{
+		if (keep_cmd)
+			cmd_clear(&keep_cmd);
+		keep_cmd = NULL;
+		if (keep_fd != -1)
+			close(keep_fd);
+		keep_fd = -1;
+		if (keep_str)
+			free(keep_str);
+		keep_str = NULL;
+	}
 }

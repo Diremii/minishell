@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/30 14:28:34 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 17:32:19 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ char	*replace_dollar_in_str(char *str, t_data *data, bool keep_space);
 char	*path_of(char *cmd, char **env);
 char	*cut_quote(char *str);
 char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote);
+int		is_not_valid_char(char c);
 
 /* COMMAND */
 t_redir	*new_redir(char *content, t_token_type type, t_cmd **cmd);
@@ -100,6 +101,7 @@ size_t	cmdsize(t_cmd *cmds);
 void	exit_error(char *str, int exit_code);
 void	setup_signals(void);
 void	here_doc_sig(int sig);
+void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
 int		ft_strccmp(char *s1, char *s2, char c);

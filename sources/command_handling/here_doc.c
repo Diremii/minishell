@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 14:30:53 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 17:58:15 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ static int	create_here_doc(int fd, char *lim, t_cmd **cmd)
 	if (ft_strchr(lim, '\'') || ft_strchr(lim, '\"'))
 		replace_dollar = false;
 	tmp_lim = get_flag(lim, &lim_size, false, false);
+	keep_fd_n_cmd_n_str(NULL, fd, tmp_lim, false);
 	if (!tmp_lim)
 	{
 		clear_all(get_data(NULL), NULL);
@@ -94,10 +95,14 @@ static void	heredoc_process(int fd, char *lim, t_cmd **cmd)
 		unlink(HEREDOC_FILE);
 	if (get_data(NULL)->last_pid == 0)
 	{
-		signal(SIGINT, SIG_DFL);
+		keep_fd_n_cmd_n_str(cmd, fd, NULL, false);
+		signal(SIGINT, here_doc_sig);
 		signal(SIGQUIT, SIG_IGN);
 		if (create_here_doc(fd, lim, cmd) == -1)
+		{
+			close(fd);
 			exit(EXIT_FAILURE);
+		}
 		exit(0);
 	}
 	wait_pid(get_data(NULL));
