@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 18:20:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 14:24:53 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 16:17:45 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,8 @@ static char	*cut_name(char *str)
 	if (str[0] == '?')
 		return (ft_strdup("?"));
 	while (str[i] && !(str[i] >= '\a' && str[i] <= '\v') && str[i] != '$'
-		&& str[i] != '\"' && str[i] != '\'' && str[i] != ']')
+		&& str[i] != '\"' && str[i] != '\'' && str[i] != ']' && str[i] != ' '
+		&& str[i] != '[')
 		i++;
 	name = ft_strndup(str, i);
 	return (name);
@@ -102,15 +103,15 @@ void	get_dollar(char *input, size_t *i, t_token **tokens)
 	char	*tmp;
 	char	*var;
 
-	if (!input || !tokens || input[*i] != '$')
+	if (!input || !tokens || input[*i] != '$'
+		|| (input[*i] && is_not_valid_char(input[*i + 1])))
 		return ;
 	(*i)++;
 	tmp = cut_name(input + *i);
 	var = get_var(tmp, true, get_data(NULL));
 	if (!var)
 	{
-		free(tmp);
-		return ;
+		return (free(tmp));
 	}
 	new = init_token(var, get_data(NULL));
 	(*i) += ft_strlen(tmp);

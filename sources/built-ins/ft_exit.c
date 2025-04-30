@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 15:05:05 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 14:59:59 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/30 15:36:01 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,31 +46,46 @@ static int	is_valid(char *num)
 	return (1);
 }
 
-void	ft_exit(t_data *data, char **args)
+static unsigned char	check_exit_arg(t_data *data, char **args)
 {
 	unsigned char	exit_code;
 	__int128_t		very_big;
 	int				err;
 
-	exit_code = 0;
-	if (!data->cmd->prev && !data->cmd->next)
-		ft_printf_fd("exit\n", 1);
-	if (size_of_list(args) <= 1)
-		exit(0);
 	err = !is_valid(args[1]);
 	very_big = ft_ato128(args[1]);
 	if (err || very_big > LLONG_MAX || very_big < LLONG_MIN)
 	{
-		ft_printf_fd("%sexit: %s: numeric argument required\n", 2,
-			MINISHELL, args[1]);
+		ft_printf_fd(ERR_EXIT, 2, MINISHELL, args[1]);
+		clear_all(data, NULL);
+		free_all(data);
 		exit(2);
 	}
+	exit_code = (unsigned char)very_big;
+	return (exit_code);
+}
+
+void	ft_exit(t_data *data, char **args)
+{
+	unsigned char	exit_code;
+
+	exit_code = 0;
+	if (!data->cmd->prev && !data->cmd->next)
+		ft_printf_fd("exit\n", 1);
+	if (size_of_list(args) <= 1)
+	{
+		clear_all(data, NULL);
+		free_all(data);
+		exit(0);
+	}
+	exit_code = check_exit_arg(data, args);
 	if (size_of_list(args) > 2)
 	{
 		ft_printf_fd("%sexit: too many arguments\n", 2, MINISHELL);
 		data->exit_status = 1;
 		return ;
 	}
-	exit_code = (unsigned char)very_big;
+	clear_all(data, NULL);
+	free_all(data);
 	exit(exit_code);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   dollar_handle.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 13:34:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/28 15:17:40 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/30 16:14:54 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@ static int	add_char_to_lst(t_list **head, char *str, size_t *i)
 	return (0);
 }
 
-static int	is_not_valid_char(char c)
+int	is_not_valid_char(char c)
 {
 	if ((c >= '\a' && c <= '\v') || c == '\"' || c == '\'' || c == '$'
-		|| c == ']' || c == '[' || c == '\0')
+		|| c == ']' || c == '[' || c == '\0' || c == ' ' || c == '[')
 		return (1);
 	return (0);
 }
