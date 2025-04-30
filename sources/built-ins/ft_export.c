@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 14:23:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/29 16:40:30 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 14:05:23 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static void	print_envp(char **envp)
 			sub = ft_strndup(envp[i], ft_strlen(envp[i]) - \
 				ft_strlen(ft_strchr(envp[i], '=')) + 1);
 			if (ft_strncmp(envp[i], "_=", 1))
-				ft_printf_fd("%s%s\"%s\"\n", 1,"declare -x ", sub,
+				ft_printf_fd("%s%s\"%s\"\n", 1, "declare -x ", sub,
 					ft_strchr(envp[i], '=') + 1);
 			free(sub);
 		}
