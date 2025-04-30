@@ -82,12 +82,12 @@ READLINE_INCLUDES	=	-I/usr/include/readline
 # ====================
 
 define HEADER
-	$(CYAN) _____     __     ______     ______     __    __
-	$(CYAN)/\  __-.  /\ \   /\  == \   /\  ___\   /\ "-./  \\
-	$(CYAN)\ \ \/\ \ \ \ \  \ \  __<   \ \  __\   \ \ \-./\ \\
-	$(CYAN) \ \____-  \ \_\  \ \_\ \_\  \ \_____\  \ \_\ \ \_\\
-	$(CYAN)  \/____/   \/_/   \/_/ /_/   \/_____/   \/_/  \/_/\
-	$(CYAN)
+	$(CYAN)  __  __ _       _     _          _ _ 
+	$(CYAN) |  \/  (_)     (_)   | |        | | |
+	$(CYAN) | \  / |_ _ __  _ ___| |__   ___| | |
+	$(CYAN) | |\/| | | '_ \| / __| '_ \ / _ \ | |
+	$(CYAN) | |  | | | | | | \__ \ | | |  __/ | |
+	$(CYAN) |_|  |_|_|_| |_|_|___/_| |_|\___|_|_|
 
 endef
 export HEADER
@@ -110,22 +110,17 @@ RED				=	\033[0;31m
 all: $(NAME)
 
 $(MY_OBJECTS_PATH)/%.o: %.c
-	@clear
-	@echo "$(CYAN)Compiling $<...$(RESET)"
 	@mkdir -p $(dir $@)
 	@$(CC) -o $@ -c $< $(STANDARD_FLAGS) $(READLINE_INCLUDES)
-	@$(eval COMPILED_FILES += "$< $(GREEN)🗹\n$(RESET)")
-	@clear
-	@echo "\n$$HEADER"
 
 $(LIBFT):
 	@make --directory $(LIBFT_DIR)
 
 $(NAME): $(LIBFT) $(MY_OBJECTS)
 	@$(CC) $(STANDARD_FLAGS) -o $(NAME) $(MY_OBJECTS) $(LIBFT) $(READLINE_FLAGS)
-	@echo "\n$(GREEN)All files have been successfully compiled!$(RESET)"
-	@echo "$(CYAN)Compiled files:$(RESET)"
-	@echo " "$(COMPILED_FILES)
+	@clear
+	@echo "$$HEADER"
+	@echo "\n$(GREEN)Minishell has been successfully compiled!$(RESET)"
 
 clean:
 	@$(RM) $(LIBFT) $(MY_OBJECTS)
