@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 13:47:26 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 14:30:53 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,8 +108,8 @@ static void	heredoc_process(int fd, char *lim, t_cmd **cmd)
 
 int	here_doc(char *lim, t_cmd **cmd)
 {
-	int		fd[2];
-	
+	int	fd[2];
+
 	if (g_signal_pid == 130)
 		return (-1);
 	g_signal_pid = 1;

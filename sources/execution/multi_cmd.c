@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   multi_cmd.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 13:28:42 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 12:42:08 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 14:06:48 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ static int	last_process(t_cmd **cmd, t_data *data)
 	if ((*cmd)->cmd && (ft_strcmp((*cmd)->flags[0], "cd\0") == 0
 			|| ft_strcmp((*cmd)->flags[0], "export\0") == 0))
 	{
-		ft_execve((* cmd), data, NULL);
+		ft_execve((*cmd), data, NULL);
 		return (0);
 	}
 	execute_fork(*cmd, data);

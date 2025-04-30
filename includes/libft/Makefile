@@ -6,7 +6,7 @@
 #    By: humontas <humontas@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/10/09 11:52:19 by ttremel           #+#    #+#              #
-#    Updated: 2025/04/17 13:33:30 by humontas         ###   ########.fr        #
+#    Updated: 2025/04/30 13:45:48 by humontas         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -83,41 +83,47 @@ SRCS		=	ft_atoi.c						\
 				$(PRINTF)/ft_uint_count.c		\
 				$(PRINTF)/print_putstr_fd.c		\
 				$(GNL)/get_next_line.c			\
-				$(GNL)/get_next_line_utils.c
+				$(GNL)/get_next_line_utils.c	\
 
 ifeq ($(DEBUG), yes)
 	CFLAGS	=	-Wall -Wextra -Werror -g
 else
-	CFLAGS	=	-Wall -Wextra -Werror -g
+	CFLAGS	=	-Wall -Wextra -Werror
 endif
 
 OBJS		=	$(SRCS:%.c=$(OBJ_PATH)/%.o)
 
-all: $(NAME) gnl printf
+all: clear_terminal message $(NAME) gnl printf
+
+clear_terminal:
+	@clear
+
+message:
+	@echo "\033[1;36m > Compiling Minishell...\033[0m"
 
 $(OBJ_PATH)/%.o: %.c
-	@(mkdir -p $(dir $@))
-	@($(CC) -o $@ -c $< $(CFLAGS) )
+	@mkdir -p $(dir $@)
+	@$(CC) -o $@ -c $< $(CFLAGS)
 
 $(NAME): $(OBJS)
-	@(ar -rc $(NAME) $(OBJS))
+	@ar -rc $(NAME) $(OBJS)
 
 gnl:
-	@(cd $(GNL) && $(MAKE))
+	@$(MAKE) -C $(GNL) --silent
 
 printf:
-	@(cd $(PRINTF) && $(MAKE))
+	@$(MAKE) -C $(PRINTF) --silent
 
 clean:
-	@(rm -f $(OBJS))
-	@(cd $(PRINTF) && $(MAKE) clean)
-	@(cd $(GNL) && $(MAKE) clean)
+	@rm -f $(OBJS)
+	@$(MAKE) -C $(PRINTF) clean --silent
+	@$(MAKE) -C $(GNL) clean --silent
 
 fclean: clean
-	@(rm -f $(NAME))
-	@(cd $(PRINTF) && $(MAKE) fclean)
-	@(cd $(GNL) && $(MAKE) fclean)
+	@rm -f $(NAME)
+	@$(MAKE) -C $(PRINTF) fclean --silent
+	@$(MAKE) -C $(GNL) fclean --silent
 
 re: fclean all
 
-.PHONY: gnl printf all bonus clean fclean re
+.PHONY: gnl printf all bonus clean fclean re message clear_terminal

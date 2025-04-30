@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_command.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 15:15:53 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 18:25:22 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 14:07:22 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int	sort_cmd(t_token **current, t_cmd **cmd, t_data *data)
 {
 	int	err_in;
 	int	err_out;
-	
+
 	err_in = 0;
 	err_out = 0;
 	while (*current && (*current)->type != PIPE)

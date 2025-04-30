@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:15:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/29 16:29:18 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 13:20:56 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,10 @@ int	main(int ac, char **av, char **envp)
 		if (!handle_input(data, &input))
 			break ;
 		if (!data->tokens || init_parsing(input, data->tokens, data))
+		{
+			clear_all(data, input);
 			continue ;
+		}
 		get_command(data->tokens, data);
 		multi_cmd(data);
 		clear_all(data, input);
