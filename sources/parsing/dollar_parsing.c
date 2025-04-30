@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 18:20:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 18:42:08 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 14:24:53 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,4 +94,33 @@ t_list	*handle_dollars(char *str, size_t *i, char quote, t_data *data)
 		return (NULL);
 	}
 	return (new);
+}
+
+void	get_dollar(char *input, size_t *i, t_token **tokens)
+{
+	t_token	*new;
+	char	*tmp;
+	char	*var;
+
+	if (!input || !tokens || input[*i] != '$')
+		return ;
+	(*i)++;
+	tmp = cut_name(input + *i);
+	var = get_var(tmp, true, get_data(NULL));
+	if (!var)
+	{
+		free(tmp);
+		return ;
+	}
+	new = init_token(var, get_data(NULL));
+	(*i) += ft_strlen(tmp);
+	free(tmp);
+	free(var);
+	if (!new)
+		return ;
+	new->prev = *tokens;
+	if (*tokens)
+		(*tokens)->next = new;
+	else
+		*tokens = new;
 }

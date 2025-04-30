@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sovietguy <sovietguy@student.42.fr>        +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 11:55:00 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/20 20:35:51 by sovietguy        ###   ########.fr       */
+/*   Updated: 2025/04/30 14:12:54 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,9 @@ t_token	*init_token(char *input, t_data *data)
 	{
 		while (input[i] == ' ' || input[i] == '\t')
 			i++;
+		get_dollar(input, &i, &tokens);
 		handle_operator(input, &i, &tokens);
+		get_dollar(input, &i, &tokens);
 		handle_command(input, &i, &tokens);
 	}
 	return (tokens);
