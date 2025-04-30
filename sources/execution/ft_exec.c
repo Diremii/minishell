@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 13:58:29 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 15:22:22 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 12:36:55 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,8 @@ int	execute_fork(t_cmd *cmd, t_data *data)
 		clear_history_data(data);
 		ft_execve(cmd, data, NULL);
 		free_tab(data->envp);
+		clear_all(data, NULL);
+		free(data);
 		exit(0);
 	}
 	else
