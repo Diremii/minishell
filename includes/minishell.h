@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/29 18:27:43 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 14:28:34 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ t_token	*add_token_to_list(t_token **head, char *str, t_token_type type);
 t_list	*handle_dollars(char *str, size_t *i, char quote, t_data *data);
 void	handle_command(char *input, size_t *i, t_token **tokens);
 void	handle_operator(char *input, size_t *i, t_token **tokens);
+void	get_dollar(char *input, size_t *i, t_token **tokens);
 void	redirection_file_handling(char *input, t_token *tokens, size_t *i);
 char	*replace_dollar_in_str(char *str, t_data *data, bool keep_space);
 char	*path_of(char *cmd, char **env);
@@ -78,6 +79,7 @@ void	ft_execve(t_cmd *cmd, t_data *data, int p_fd[2]);
 void	close_fd(int fd[2]);
 void	close_all(t_redir **redir);
 void	free_n_close(int fd, void *ptr);
+void	free_in_fork(t_data *data);
 void	wait_all_pid(t_data *data);
 void	wait_pid(t_data *data);
 int		execute_fork(t_cmd *cmd, t_data *data);

@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 13:21:08 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/28 15:54:39 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 14:28:18 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,11 @@ void	free_n_close(int fd, void *ptr)
 	if (fd != -1)
 		close(fd);
 	free(ptr);
+}
+
+void	free_in_fork(t_data *data)
+{
+	free_tab(data->envp);
+	clear_all(data, NULL);
+	free(data);
 }

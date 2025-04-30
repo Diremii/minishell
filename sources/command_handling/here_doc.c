@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 17:28:16 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 13:47:26 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ static char	*sanitize_line(char *line, char *lim, bool replace_dollar,
 
 	if (!line)
 		return (NULL);
-	if (line[0] == '\n' && line[1] == '\0')
+	if (line[0] == '\0')
 		return (line);
 	if (!replace_dollar)
 		return (line);

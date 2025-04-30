@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/29 18:48:50 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 13:40:05 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,31 +19,20 @@ static int	is_opperator(char c)
 	return (0);
 }
 
-static char	*get_str(char *input, size_t *i, size_t j)
+static void	skip_quote(char *input, size_t *i)
 {
-	char	*str;
-
-	str = NULL;
-	while (input[*i] && input[*i] != ' ' && !is_opperator(input[*i]))
+	if (input[*i] == '\"')
 	{
-		if (input[*i] == '\"')
-		{
-			(*i)++;
-			while (input[*i] && input[*i] != '\"')
-				(*i)++;
-		}
-		else if (input[*i] == '\'')
-		{
-			(*i)++;
-			while (input[*i] && input[*i] != '\'')
-				(*i)++;
-		}
-		if (input[*i] == '\0')
-			return (ft_strndup(input + j, *i - j));
 		(*i)++;
+		while (input[*i] && input[*i] != '\"')
+			(*i)++;
 	}
-	str = ft_strndup(input + j, *i - j);
-	return (str);
+	else if (input[*i] == '\'')
+	{
+		(*i)++;
+		while (input[*i] && input[*i] != '\'')
+			(*i)++;
+	}
 }
 
 char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote)
@@ -53,14 +42,16 @@ char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote)
 	char	*tmp;
 
 	j = *i;
-	str = get_str(input, i, j);
-	if (str && str[0] == '\0')
+	while (input[*i] && input[*i] != ' ' && !is_opperator(input[*i]))
 	{
-		free(str);
-		return (NULL);
+		skip_quote(input, i);
+		if (input[*i] == '\0')
+			return (ft_strndup(input + j, *i - j));
+		(*i)++;
 	}
-	if (!str)
-		return (NULL);
+	str = ft_strndup(input + j, *i - j);
+	if (!str || (str && str[0] == '\0'))
+		return (free(str), NULL);
 	if (replace_dolar)
 	{
 		tmp = str;
