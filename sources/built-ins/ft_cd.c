@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 10:58:17 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/29 15:21:39 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/30 16:23:31 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,9 @@ static void	update_oldpwd(t_data *data)
 {
 	char	*cwd;
 	char	*var;
+	int		i;
 
+	i = 0;
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
 		return ;
@@ -24,7 +26,16 @@ static void	update_oldpwd(t_data *data)
 	free(cwd);
 	if (!var)
 		return ;
-	set_env_var(data, var);
+	while (data->envp[i])
+	{
+		if (ft_strncmp(data->envp[i], "OLDPWD=", 7) == 0)
+		{
+			set_env_var(data, var);
+			free(var);
+			return ;
+		}
+		i++;
+	}
 	free(var);
 }
 
@@ -32,7 +43,9 @@ static void	update_pwd(t_data *data)
 {
 	char	*cwd;
 	char	*var;
+	int		i;
 
+	i = 0;
 	cwd = getcwd(NULL, 0);
 	if (!cwd)
 		return ;
@@ -40,7 +53,16 @@ static void	update_pwd(t_data *data)
 	free(cwd);
 	if (!var)
 		return ;
-	set_env_var(data, var);
+	while (data->envp[i])
+	{
+		if (ft_strncmp(data->envp[i], "PWD=", 4) == 0)
+		{
+			set_env_var(data, var);
+			free(var);
+			return ;
+		}
+		i++;
+	}
 	free(var);
 }
 
