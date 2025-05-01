@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 11:45:51 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 15:09:30 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 12:54:20 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@
 # define ERR_HERE_DOC "%swarning: here-document at line %d\
  delimited by end-of-file (wanted `%s')\n"
 
+int		check_is_dir(char *path, bool no_msg);
 int		error_msg(char *msg, char *error);
 int		check_all_access(t_cmd *cmd);
 int		print_syntax_error(int error, char *type, t_data *data);

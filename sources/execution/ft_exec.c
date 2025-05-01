@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 13:58:29 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 14:29:39 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 13:01:44 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,9 @@ static int	is_built_ins(t_cmd *cmd, t_data *data)
 
 void	ft_execve(t_cmd *cmd, t_data *data, int p_fd[2])
 {
+	int	err;
+	
+	err = 126;
 	if (!cmd || !cmd->flags)
 	{
 		if (p_fd)
@@ -66,10 +69,12 @@ void	ft_execve(t_cmd *cmd, t_data *data, int p_fd[2])
 	{
 		if (p_fd)
 			close_fd(p_fd);
+		if (check_is_dir(cmd->flags[0], true))
+			err = 125;
 		free_tab(data->envp);
 		clear_all(data, NULL);
 		free(data);
-		exit(EXIT_FAILURE + 126);
+		exit(EXIT_FAILURE + err);
 	}
 }
 
