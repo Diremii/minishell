@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 20:18:29 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:39:08 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,6 @@ void	free_all(t_data *data);
 
 /* SIGNALS */
 void	readline_signal(int sig);
-void	handle_signal(int sig);
+void	heredoc_signal(int sig);
 
 #endif

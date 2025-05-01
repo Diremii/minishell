@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   create_redirection.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/04 15:56:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/28 15:58:15 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 20:56:30 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static void	redir_add_front(t_redir **lst, t_redir *new)
 
 static int	open_fd(char *content, t_token_type type, t_cmd **cmd)
 {
-	if (type == HEREDOC)
+	if (type == HEREDOC && g_sig != SIGINT)
 	{
 		return (here_doc(content, cmd));
 	}
