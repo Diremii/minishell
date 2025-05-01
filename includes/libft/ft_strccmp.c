@@ -6,37 +6,27 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 13:32:38 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/28 15:10:42 by humontas         ###   ########.fr       */
+/*   Updated: 2025/04/30 18:14:31 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_strccmp(char *s1, char *s2, char c)
+int	ft_strccmp(const char *s1, const char *s2, const char c)
 {
-	char	*str1;
-	char	*str2;
-	size_t	i;
+	int	i;
 
+	if (!s1)
+		return (-*s2);
+	else if (!s2)
+		return (*s1);
 	i = 0;
-	if (!s1 || !s2)
-		return (0);
-	str1 = ft_strndup(s1, strclen(s1, c));
-	str2 = ft_strndup(s2, strclen(s2, c));
-	if (!str1 || !str2)
-	{
-		free(str1);
-		free(str2);
-		return (-1);
-	}
-	while ((str1[i] != '\0' || str2[i] != '\0'))
-	{
-		if (str1[i] != str2[i])
-			break ;
+	while (s1[i] && s2[i] && s1[i] == s2[i] && s1[i] != c && s2[i] != c)
 		i++;
-	}
-	i = str1[i] - str2[i];
-	free(str1);
-	free(str2);
-	return (i);
+	if (s1[i] == c)
+		return (-s2[i]);
+	else if (s2[i] == c)
+		return (s1[i]);
+	else
+		return (s1[i] - s2[i]);
 }

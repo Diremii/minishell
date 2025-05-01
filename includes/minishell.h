@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 11:00:14 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 12:04:56 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,6 @@ void	ft_unset(t_data *data, char **args);
 void	ft_env(t_data *data);
 void	ft_echo(char **args);
 void	ft_pwd(void);
-void	set_env_var(t_data *data, const char *new_var);
 
 /* EXEC */
 void	ft_execve(t_cmd *cmd, t_data *data, int p_fd[2]);
@@ -104,7 +103,6 @@ void	here_doc_sig(int sig);
 void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
-int		ft_strccmp(char *s1, char *s2, char c);
 
 /* FREE */
 void	free_tab(char **list);

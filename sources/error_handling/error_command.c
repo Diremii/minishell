@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 11:55:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 12:54:31 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 13:11:47 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ int	check_is_dir(char *path, bool no_msg)
 	}
 	return (0);
 }
+
 static	int	is_built_in(t_cmd *cmd)
 {
 	if (ft_strcmp(cmd->flags[0], "cd") == 0
@@ -45,7 +46,8 @@ static	int	is_built_in(t_cmd *cmd)
 		|| ft_strcmp(cmd->flags[0], "pwd") == 0)
 		return (1);
 	return (0);
-} 
+}
+
 static int	access_to_cmd(t_cmd *cmd)
 {
 	if (is_built_in(cmd))
