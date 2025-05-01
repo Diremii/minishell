@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 18:20:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 16:17:45 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 17:52:05 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,20 +56,12 @@ static char	*get_var(char *str, bool del_space, t_data *data)
 	return (var);
 }
 
-static char	*cut_name(char *str)
+int	is_valid(char c)
 {
-	size_t	i;
-	char	*name;
-
-	i = 0;
-	if (str[0] == '?')
-		return (ft_strdup("?"));
-	while (str[i] && !(str[i] >= '\a' && str[i] <= '\v') && str[i] != '$'
-		&& str[i] != '\"' && str[i] != '\'' && str[i] != ']' && str[i] != ' '
-		&& str[i] != '[')
-		i++;
-	name = ft_strndup(str, i);
-	return (name);
+	if ((!(c >= '\a' && c <= '\v') && c != '\"' && c != '\0'
+			&& c != '\'' && c != ']' && c != ' ' && c != '['))
+		return (1);
+	return (0);
 }
 
 t_list	*handle_dollars(char *str, size_t *i, char quote, t_data *data)
@@ -95,33 +87,4 @@ t_list	*handle_dollars(char *str, size_t *i, char quote, t_data *data)
 		return (NULL);
 	}
 	return (new);
-}
-
-void	get_dollar(char *input, size_t *i, t_token **tokens)
-{
-	t_token	*new;
-	char	*tmp;
-	char	*var;
-
-	if (!input || !tokens || input[*i] != '$'
-		|| (input[*i] && is_not_valid_char(input[*i + 1])))
-		return ;
-	(*i)++;
-	tmp = cut_name(input + *i);
-	var = get_var(tmp, true, get_data(NULL));
-	if (!var)
-	{
-		return (free(tmp));
-	}
-	new = init_token(var, get_data(NULL));
-	(*i) += ft_strlen(tmp);
-	free(tmp);
-	free(var);
-	if (!new)
-		return ;
-	new->prev = *tokens;
-	if (*tokens)
-		(*tokens)->next = new;
-	else
-		*tokens = new;
 }
