@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 15:21:16 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/17 13:58:18 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/01 13:17:05 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,6 +68,8 @@ static int	check_syntax_error(t_token *tokens, t_data *data)
 	t_token	*curr;
 
 	curr = tokens;
+	if (tokens && tokens->type == PIPE)
+		return (print_syntax_error(1, "|", data));
 	while (curr)
 	{
 		if (curr->type == PIPE && (!curr->next || curr->next->type == PIPE))
