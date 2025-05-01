@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   error_command.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 11:55:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/28 15:12:03 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/01 11:05:47 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,13 +30,21 @@ static int	check_is_dir(char *path)
 	}
 	return (0);
 }
-
-static int	access_to_cmd(t_cmd *cmd)
+static	int	is_built_in(t_cmd *cmd)
 {
 	if (ft_strcmp(cmd->flags[0], "cd") == 0
 		|| ft_strcmp(cmd->flags[0], "export") == 0
 		|| ft_strcmp(cmd->flags[0], "exit") == 0
-		|| ft_strcmp(cmd->flags[0], "unset") == 0)
+		|| ft_strcmp(cmd->flags[0], "unset") == 0
+		|| ft_strcmp(cmd->flags[0], "env") == 0
+		|| ft_strcmp(cmd->flags[0], "echo") == 0
+		|| ft_strcmp(cmd->flags[0], "pwd") == 0)
+		return (1);
+	return (0);
+} 
+static int	access_to_cmd(t_cmd *cmd)
+{
+	if (is_built_in(cmd))
 		return (0);
 	if (cmd->flags[0][0] == '\0')
 	{

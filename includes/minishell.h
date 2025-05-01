@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/30 17:32:19 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 11:00:14 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@
 
 extern int	g_signal_pid;
 
-# define HEREDOC_FILE	"/tmp/.heredoc"
+# define HEREDOC_FILE "/tmp/.heredoc"
 
 /* HISTORY */
 void	init_history(t_history *history);
