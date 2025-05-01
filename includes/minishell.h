@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 17:49:28 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 20:18:29 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@
 # include "error.h"
 # include "struct.h"
 
-extern int	g_signal_pid;
+extern int	g_sig;
 
 # define HEREDOC_FILE "/tmp/.heredoc"
 
@@ -46,13 +46,13 @@ t_token	*add_token_to_list(t_token **head, char *str, t_token_type type);
 t_list	*handle_dollars(char *str, size_t *i, char quote, t_data *data);
 void	handle_command(char *input, size_t *i, t_token **tokens);
 void	handle_operator(char *input, size_t *i, t_token **tokens);
-void	get_dollar(char *input, size_t *i, t_token **tokens, bool skip);
+void	get_dollar(char *input, size_t *i, t_token **tokens);
 void	redirection_file_handling(char *input, t_token *tokens, size_t *i);
 char	*replace_dollar_in_str(char *str, t_data *data, bool keep_space);
 char	*path_of(char *cmd, char **env);
 char	*cut_quote(char *str);
-char	*get_flag(char *input, size_t *i, bool keep_quote);
-char	*cut_name(char *str);
+char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote);
+int		is_not_valid_char(char c);
 
 /* COMMAND */
 t_redir	*new_redir(char *content, t_token_type type, t_cmd **cmd);
@@ -85,7 +85,7 @@ void	wait_pid(t_data *data);
 int		execute_fork(t_cmd *cmd, t_data *data);
 int		ft_exec(t_data *data);
 int		single_process(t_data *data);
-int		multi_cmd(t_data *data);
+int		exec_cmd(t_data *data);
 int		redir_out(t_cmd **cmd);
 int		redir_in(t_cmd **cmd);
 
@@ -103,8 +103,6 @@ void	here_doc_sig(int sig);
 void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
-char	*lst_to_str(t_list *head);
-int		is_not_valid_char(char c);
 
 /* FREE */
 void	free_tab(char **list);
@@ -114,5 +112,9 @@ void	clear_tokens(t_token **tokens);
 void	clear_history_data(t_data *data);
 void	clear_all(t_data *data, char *input);
 void	free_all(t_data *data);
+
+/* SIGNALS */
+void	readline_signal(int sig);
+void	handle_signal(int sig);
 
 #endif

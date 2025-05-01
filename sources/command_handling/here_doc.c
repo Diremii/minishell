@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 17:26:34 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 20:25:20 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static int	create_here_doc(int fd, char *lim, t_cmd **cmd)
 	lim_size = 0;
 	if (ft_strchr(lim, '\'') || ft_strchr(lim, '\"'))
 		replace_dollar = false;
-	tmp_lim = get_flag(lim, &lim_size, false);
+	tmp_lim = get_flag(lim, &lim_size, false, false);
 	keep_fd_n_cmd_n_str(NULL, fd, tmp_lim, false);
 	if (!tmp_lim)
 	{
@@ -95,9 +95,9 @@ static void	heredoc_process(int fd, char *lim, t_cmd **cmd)
 		unlink(HEREDOC_FILE);
 	if (get_data(NULL)->last_pid == 0)
 	{
+		signal(SIGQUIT, SIG_DFL);
+		signal(SIGINT, SIG_DFL);
 		keep_fd_n_cmd_n_str(cmd, fd, NULL, false);
-		signal(SIGINT, here_doc_sig);
-		signal(SIGQUIT, SIG_IGN);
 		if (create_here_doc(fd, lim, cmd) == -1)
 		{
 			close(fd);
@@ -115,9 +115,6 @@ int	here_doc(char *lim, t_cmd **cmd)
 {
 	int	fd[2];
 
-	if (g_signal_pid == 130)
-		return (-1);
-	g_signal_pid = 1;
 	if (access(HEREDOC_FILE, F_OK) != -1)
 		unlink(HEREDOC_FILE);
 	fd[0] = open(HEREDOC_FILE, O_WRONLY | O_CREAT | O_TRUNC, 0777);
@@ -128,6 +125,5 @@ int	here_doc(char *lim, t_cmd **cmd)
 	if (fd[1] == -1)
 		return (-1);
 	unlink(HEREDOC_FILE);
-	g_signal_pid = 0;
 	return (fd[1]);
 }

@@ -20,9 +20,8 @@ MY_SOURCES+=sources/command_handling/create_command.c \
 			sources/command_handling/typing.c \
 			sources/command_handling/here_doc.c \
 
-MY_SOURCES+=sources/execution/close.c \
-			sources/execution/ft_exec.c \
-			sources/execution/multi_cmd.c \
+MY_SOURCES+=sources/execution/ft_exec.c \
+			sources/execution/exec_cmd.c \
 			sources/execution/ft_wait.c \
 			sources/execution/redirect.c \
 
@@ -44,7 +43,7 @@ MY_SOURCES+=utils/utils.c \
 			utils/signals.c \
 			utils/clear.c \
 			utils/get_set.c \
-			utils/dollar_utils.c \
+			utils/close.c \
 
 MY_OBJECTS_PATH	= ./.obj
 MY_OBJECTS = $(MY_SOURCES:%.c=$(MY_OBJECTS_PATH)/%.o)

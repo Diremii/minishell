@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 11:55:00 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 17:48:51 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 14:12:54 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,15 +62,16 @@ t_token	*init_token(char *input, t_data *data)
 	t_token	*tokens;
 
 	i = 0;
+	(void)data;
 	tokens = NULL;
-	input = replace_dollar_in_str(input, data, false);
 	while (input && input[i])
 	{
 		while (input[i] == ' ' || input[i] == '\t')
 			i++;
+		get_dollar(input, &i, &tokens);
 		handle_operator(input, &i, &tokens);
+		get_dollar(input, &i, &tokens);
 		handle_command(input, &i, &tokens);
 	}
-	free(input);
 	return (tokens);
 }

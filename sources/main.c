@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:15:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 17:49:43 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 20:18:29 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-int	g_signal_pid;
+int	g_sig;
 
 static char	**envp_dup(char **envp)
 {
@@ -52,7 +52,6 @@ static int	init_program(t_data **data, t_history *history, char **envp)
 	if (!(*data)->envp)
 		return (0);
 	(*data)->exit_status = 0;
-	setup_signals();
 	return (1);
 }
 
@@ -64,6 +63,7 @@ static int	handle_input(t_data *data, char **input)
 		printf("exit\n");
 		return (0);
 	}
+	signal(SIGINT, SIG_IGN);
 	data->tokens = init_token(*input, data);
 	add_to_history(&data->history, *input);
 	return (1);
@@ -82,7 +82,9 @@ int	main(int ac, char **av, char **envp)
 		return (1);
 	while (1)
 	{
-		g_signal_pid = 0;
+		g_sig = 0;
+		signal(SIGQUIT, SIG_IGN);
+		signal(SIGINT, readline_signal);
 		if (!handle_input(data, &input))
 			break ;
 		if (!data->tokens || init_parsing(input, data->tokens, data))
@@ -91,7 +93,7 @@ int	main(int ac, char **av, char **envp)
 			continue ;
 		}
 		get_command(data->tokens, data);
-		multi_cmd(data);
+		exec_cmd(data);
 		clear_all(data, input);
 	}
 	free_all(data);

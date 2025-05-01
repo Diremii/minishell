@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/25 16:10:39 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 17:26:08 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/04/30 13:40:05 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,11 @@ static void	skip_quote(char *input, size_t *i)
 	}
 }
 
-char	*get_flag(char *input, size_t *i, bool keep_quote)
+char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote)
 {
 	size_t	j;
 	char	*str;
+	char	*tmp;
 
 	j = *i;
 	while (input[*i] && input[*i] != ' ' && !is_opperator(input[*i]))
@@ -51,6 +52,12 @@ char	*get_flag(char *input, size_t *i, bool keep_quote)
 	str = ft_strndup(input + j, *i - j);
 	if (!str || (str && str[0] == '\0'))
 		return (free(str), NULL);
+	if (replace_dolar)
+	{
+		tmp = str;
+		str = replace_dollar_in_str(str, get_data(NULL), false);
+		free(tmp);
+	}
 	if (!keep_quote)
 		str = cut_quote(str);
 	return (str);
@@ -63,12 +70,11 @@ void	handle_args(char *input, size_t *i, t_token **tokens)
 	flag = NULL;
 	while (input[*i] || !is_opperator(input[*i]))
 	{
-		while (input[*i] && input[*i] == ' ' && input[*i] == '\t'
-			&& !is_opperator(input[*i]))
+		while (input[*i] && input[*i] == ' ' && !is_opperator(input[*i]))
 			(*i)++;
 		if (!input[*i] || is_opperator(input[*i]))
 			return ;
-		flag = get_flag(input, i, false);
+		flag = get_flag(input, i, true, false);
 		if (!flag)
 			return ;
 		add_token_to_list(tokens, flag, ARG);
@@ -82,7 +88,7 @@ void	handle_command(char *input, size_t *i, t_token **tokens)
 
 	if (is_opperator(input[*i]) || input[*i] == '\0')
 		return ;
-	flag = get_flag(input, i, false);
+	flag = get_flag(input, i, true, false);
 	if (!flag)
 		return ;
 	add_token_to_list(tokens, flag, CMD);

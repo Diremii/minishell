@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 13:28:42 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 14:06:48 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/01 20:18:29 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 static void	child_process(t_cmd **cmd, t_data *data, int p_fd[2])
 {
-	signal(SIGINT, SIG_DFL);
 	signal(SIGQUIT, SIG_DFL);
+	signal(SIGINT, SIG_DFL);
 	if (redir_in(cmd))
 		exit(1);
 	close(p_fd[0]);
@@ -53,11 +53,10 @@ static void	parent_process(t_cmd **cmd, int p_fd[2])
 		close_all(&(*cmd)->redir_in);
 }
 
-static int	do_pipe(t_cmd **cmd, t_data *data)
+static int	pipe_and_fork(t_cmd **cmd, t_data *data)
 {
 	int		p_fd[2];
 
-	g_signal_pid = 1;
 	if (pipe(p_fd) == -1)
 	{
 		perror("pipe");
@@ -70,7 +69,6 @@ static int	do_pipe(t_cmd **cmd, t_data *data)
 		child_process(cmd, data, p_fd);
 	else
 		parent_process(cmd, p_fd);
-	g_signal_pid = 0;
 	return (0);
 }
 
@@ -85,17 +83,14 @@ static int	last_process(t_cmd **cmd, t_data *data)
 	execute_fork(*cmd, data);
 	close(0);
 	wait_all_pid(data);
-	g_signal_pid = 0;
 	return (0);
 }
 
-int	multi_cmd(t_data *data)
+int	exec_cmd(t_data *data)
 {
 	t_cmd	*cmd;
 
 	cmd = data->cmd;
-	if (g_signal_pid)
-		return (0);
 	check_all_access(cmd);
 	if (cmdsize(data->cmd) <= 1)
 	{
@@ -106,7 +101,7 @@ int	multi_cmd(t_data *data)
 	}
 	while (cmd->next)
 	{
-		do_pipe(&cmd, data);
+		pipe_and_fork(&cmd, data);
 		cmd = cmd->next;
 	}
 	last_process(&cmd, data);
