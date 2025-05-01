@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 13:34:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 16:14:54 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 17:46:19 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,61 +35,77 @@ static int	add_char_to_lst(t_list **head, char *str, size_t *i)
 	return (0);
 }
 
-int	is_not_valid_char(char c)
+static int	put_var_in_lst(char *str, t_list **head, char quote, size_t *i)
 {
-	if ((c >= '\a' && c <= '\v') || c == '\"' || c == '\'' || c == '$'
-		|| c == ']' || c == '[' || c == '\0' || c == ' ' || c == '[')
+	t_list	*new;
+
+	new = NULL;
+	if (quote != '<' && quote != '\'' && str[*i] == '$'
+		&& !is_not_valid_char(str[*i + 1]))
+	{
+		new = handle_dollars(str, i, quote, get_data(NULL));
+		if (!new)
+		{
+			ft_lstclear(head, free);
+			return (1);
+		}
+		ft_lstadd_back(head, new);
+	}
+	else
+		if (add_char_to_lst(head, str, i))
+			return (1);
+	return (0);
+}
+
+static int	check_end_heredoc(char *str, size_t i, char quote)
+{
+	static size_t	count = 0;
+	static bool		end_space = false;
+	static char		h_quote = 0;	
+
+	if (quote == '<' && !count)
+		count = 3;
+	if (count > 1)
+		count--;
+	if (count == 1 && !end_space && (str[i] != ' ' && str[i] != '\t'))
+		end_space = true;
+	if (!h_quote && (str[i] == '\'' || str[i] == '\"'))
+		h_quote = str[i];
+	if (str[i] == '\0' || h_quote == str[i])
+		h_quote = 0;
+	if (!str[i] || (end_space && str[i] == ' ' && !h_quote))
+	{
+		count = 0;
+		end_space = false;
 		return (1);
+	}
 	return (0);
 }
 
 static void	get_all_var(t_list **head, char *str,
 	t_data *data, bool force_convert)
 {
-	t_list	*new;
 	size_t	i;
 	char	quote;
 
+	(void)data;
 	i = 0;
 	quote = 0;
 	if (force_convert)
 		quote = '\"';
 	while (str[i])
 	{
-		if (!force_convert && !quote && (str[i] == '\"' || str[i] == '\''))
+		if (!force_convert && !quote && (str[i] == '\"' || str[i] == '\''
+				|| (str[i] == '<' && str[i + 1] == '<')))
 			quote = str[i];
-		else if (str[i] == quote)
+		else if (!force_convert && quote != '<' && str[i] == quote)
 			quote = 0;
-		if (quote != '\'' && str[i] == '$' && !is_not_valid_char(str[i + 1]))
-		{
-			new = handle_dollars(str, &i, quote, data);
-			if (!new)
-				return ((void)ft_lstclear(head, free));
-			ft_lstadd_back(head, new);
-		}
-		else
-			if (add_char_to_lst(head, str, &i))
-				return ;
+		else if (!force_convert && check_end_heredoc(str, i, quote))
+			quote = 0;
+		if (put_var_in_lst(str, head, quote, &i))
+			return ;
 	}
-}
-
-static char	*lst_to_str(t_list *head)
-{
-	t_list	*tmp;
-	char	*str;
-	char	*new_str;
-
-	str = ft_strdup("");
-	new_str = NULL;
-	tmp = head;
-	while (tmp)
-	{
-		new_str = ft_strjoin(str, (char *)tmp->content);
-		free(str);
-		str = new_str;
-		tmp = tmp->next;
-	}
-	return (new_str);
+	check_end_heredoc(str, i, quote);
 }
 
 char	*replace_dollar_in_str(char *str, t_data *data, bool force_convert)

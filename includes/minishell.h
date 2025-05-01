@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 12:04:56 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 17:49:28 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,13 +46,13 @@ t_token	*add_token_to_list(t_token **head, char *str, t_token_type type);
 t_list	*handle_dollars(char *str, size_t *i, char quote, t_data *data);
 void	handle_command(char *input, size_t *i, t_token **tokens);
 void	handle_operator(char *input, size_t *i, t_token **tokens);
-void	get_dollar(char *input, size_t *i, t_token **tokens);
+void	get_dollar(char *input, size_t *i, t_token **tokens, bool skip);
 void	redirection_file_handling(char *input, t_token *tokens, size_t *i);
 char	*replace_dollar_in_str(char *str, t_data *data, bool keep_space);
 char	*path_of(char *cmd, char **env);
 char	*cut_quote(char *str);
-char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote);
-int		is_not_valid_char(char c);
+char	*get_flag(char *input, size_t *i, bool keep_quote);
+char	*cut_name(char *str);
 
 /* COMMAND */
 t_redir	*new_redir(char *content, t_token_type type, t_cmd **cmd);
@@ -103,6 +103,8 @@ void	here_doc_sig(int sig);
 void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
+char	*lst_to_str(t_list *head);
+int		is_not_valid_char(char c);
 
 /* FREE */
 void	free_tab(char **list);
