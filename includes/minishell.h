@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 12:02:38 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/01 12:04:56 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@
 
 extern int	g_signal_pid;
 
-# define HEREDOC_FILE	"/tmp/.heredoc"
+# define HEREDOC_FILE "/tmp/.heredoc"
 
 /* HISTORY */
 void	init_history(t_history *history);
