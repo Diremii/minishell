@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 13:34:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 17:46:19 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 18:22:25 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,7 +113,7 @@ char	*replace_dollar_in_str(char *str, t_data *data, bool force_convert)
 	t_list	*head;
 	char	*new_str;
 
-	if (!str)
+	if (!str || str[0] == '\0')
 		return (NULL);
 	head = NULL;
 	get_all_var(&head, str, data, force_convert);
