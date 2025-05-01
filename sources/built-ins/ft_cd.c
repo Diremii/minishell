@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 10:58:17 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/30 16:23:31 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/01 11:30:24 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ static void	update_oldpwd(t_data *data)
 	{
 		if (ft_strncmp(data->envp[i], "OLDPWD=", 7) == 0)
 		{
-			set_env_var(data, var);
+			free(data->envp[i]);
+			data->envp[i] = ft_strdup((char *)var);
 			free(var);
 			return ;
 		}
@@ -57,7 +58,8 @@ static void	update_pwd(t_data *data)
 	{
 		if (ft_strncmp(data->envp[i], "PWD=", 4) == 0)
 		{
-			set_env_var(data, var);
+			free(data->envp[i]);
+			data->envp[i] = ft_strdup((char *)var);
 			free(var);
 			return ;
 		}
@@ -66,21 +68,14 @@ static void	update_pwd(t_data *data)
 	free(var);
 }
 
-static int	change_directory_to_home(char *home)
+static int	change_directory_wrapper(char *path, int is_home)
 {
-	if (home == NULL || chdir(home))
+	if (path == NULL || chdir(path))
 	{
-		ft_printf_fd(ERR_HOME, 2, MINISHELL);
-		return (1);
-	}
-	return (0);
-}
-
-static int	change_directory(char *path)
-{
-	if (chdir(path))
-	{
-		ft_printf_fd(ERR_FILE, 2, MINISHELL);
+		if (is_home)
+			ft_printf_fd(ERR_HOME, 2, MINISHELL);
+		else
+			ft_printf_fd(ERR_FILE, 2, MINISHELL);
 		return (1);
 	}
 	return (0);
@@ -100,12 +95,12 @@ void	ft_cd(t_data *data, char **args)
 	update_oldpwd(data);
 	if (size_of_list(args) == 1)
 	{
-		if (change_directory_to_home(home))
+		if (change_directory_wrapper(home, 1))
 			data->exit_status = 1;
 	}
 	else if (size_of_list(args) == 2)
 	{
-		if (change_directory(args[1]))
+		if (change_directory_wrapper(args[1], 0))
 			data->exit_status = 1;
 	}
 	update_pwd(data);

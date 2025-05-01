@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/30 18:37:23 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 12:02:38 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,6 @@ void	ft_unset(t_data *data, char **args);
 void	ft_env(t_data *data);
 void	ft_echo(char **args);
 void	ft_pwd(void);
-void	set_env_var(t_data *data, const char *new_var);
 
 /* EXEC */
 void	ft_execve(t_cmd *cmd, t_data *data, int p_fd[2]);

@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/01 14:23:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/04/30 18:34:46 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/01 11:22:52 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ static void	print_envp(char **envp)
 	}
 }
 
-void	set_env_var(t_data *data, const char *new_var)
+static void	set_env_var(t_data *data, const char *new_var)
 {
 	int		i;
 
@@ -98,6 +98,7 @@ static void	update_or_create_env_var(t_data *data, char *arg)
 	if (!arg || (!ft_isalpha(arg[0]) && arg[0] != '_'))
 	{
 		ft_printf_fd(ERR_ID, 2, MINISHELL, arg);
+		data->exit_status = 1;
 		return ;
 	}
 	while (arg[j] && arg[j] != '=')
@@ -105,6 +106,7 @@ static void	update_or_create_env_var(t_data *data, char *arg)
 		if (!ft_isalnum(arg[j]) && arg[j] != '_')
 		{
 			ft_printf_fd(ERR_ID, 2, MINISHELL, arg);
+			data->exit_status = 1;
 			return ;
 		}
 		j++;
