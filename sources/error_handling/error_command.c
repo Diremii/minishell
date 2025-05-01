@@ -6,26 +6,30 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 11:55:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 12:04:43 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/01 13:03:58 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
 
-static int	check_is_dir(char *path)
+int	check_is_dir(char *path, bool no_msg)
 {
 	struct stat	buf;
 
 	buf.st_mode = 0;
+	if (!path)
+		return (0);
 	stat(path, &buf);
 	if (S_ISDIR(buf.st_mode))
 	{
-		error_msg(ERR_IS_DIR, path);
+		if (!no_msg)
+			error_msg(ERR_IS_DIR, path);
 		return (1);
 	}
 	if (ft_strrchr(path, '/') && ft_strrchr(path, '/')[1] == '\0')
 	{
-		error_msg(ERR_NO_FILE, path);
+		if (!no_msg)
+			error_msg(ERR_NO_FILE, path);
 		return (1);
 	}
 	return (0);
@@ -51,7 +55,7 @@ static int	access_to_cmd(t_cmd *cmd)
 		error_msg(ERR_UNKNOWN, cmd->flags[0]);
 		return (1);
 	}
-	if (check_is_dir(cmd->flags[0]))
+	if (check_is_dir(cmd->flags[0], false))
 		return (1);
 	if (access(cmd->cmd, F_OK) == -1)
 	{
