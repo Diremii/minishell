@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   clear.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 13:16:32 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/02 11:27:29 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 16:39:04 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,6 +74,9 @@ void	clear_history_data(t_data *data)
 		free(data->history.last_command);
 	if (data->history.path)
 		free(data->history.path);
+	data->history.last_command = NULL;
+	data->history.path = NULL;
+	data->history.fd = -1;
 	rl_clear_history();
 }
 
