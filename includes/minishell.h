@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/02 09:59:10 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 16:35:22 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ void	redirection_file_handling(char *input, t_token *tokens, size_t *i);
 char	*replace_dollar_in_str(char *str, t_data *data, bool keep_space);
 char	*path_of(char *cmd, char **env);
 char	*cut_quote(char *str);
-char	*get_flag(char *input, size_t *i, bool replace_dolar, bool keep_quote);
+char	*get_flag(char *input, size_t *i, bool keep_quote);
 int		is_not_valid_char(char c);
 
 /* COMMAND */
@@ -103,6 +103,9 @@ void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear);
 void	close_in_child(t_cmd **cmds);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
+char	*cut_name(char *str);
+char	*lst_to_str(t_list *head);
+int		is_not_valid_char(char c);
 
 /* FREE */
 void	free_tab(char **list);

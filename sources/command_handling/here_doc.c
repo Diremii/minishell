@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   here_doc.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/02 11:54:38 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 16:36:32 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ static int	create_here_doc(int fd, char *lim, t_cmd **cmd)
 	lim_size = 0;
 	if (ft_strchr(lim, '\'') || ft_strchr(lim, '\"'))
 		replace_dollar = false;
-	tmp_lim = get_flag(lim, &lim_size, false, false);
+	tmp_lim = get_flag(lim, &lim_size, false);
 	keep_fd_n_cmd_n_str(NULL, fd, tmp_lim, false);
 	if (!tmp_lim)
 	{
