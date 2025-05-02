@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:15:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 20:18:29 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 10:37:45 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,13 @@ static int	handle_input(t_data *data, char **input)
 	return (1);
 }
 
+static void	signals_init(void)
+{
+	g_sig = 0;
+	signal(SIGQUIT, SIG_IGN);
+	signal(SIGINT, readline_signal);
+}
+
 int	main(int ac, char **av, char **envp)
 {
 	t_data		*data;
@@ -82,9 +89,7 @@ int	main(int ac, char **av, char **envp)
 		return (1);
 	while (1)
 	{
-		g_sig = 0;
-		signal(SIGQUIT, SIG_IGN);
-		signal(SIGINT, readline_signal);
+		signals_init();
 		if (!handle_input(data, &input))
 			break ;
 		if (!data->tokens || init_parsing(input, data->tokens, data))

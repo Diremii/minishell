@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_set.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 12:27:01 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 17:32:01 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/02 11:34:26 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,10 @@ void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear)
 	if (clear)
 	{
 		if (keep_cmd)
+		{
+			close_in_child(&keep_cmd);
 			cmd_clear(&keep_cmd);
+		}
 		keep_cmd = NULL;
 		if (keep_fd != -1)
 			close(keep_fd);

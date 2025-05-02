@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/02 08:00:46 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 11:54:38 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,19 +78,19 @@ static int	create_here_doc(int fd, char *lim, t_cmd **cmd)
 	keep_fd_n_cmd_n_str(NULL, fd, tmp_lim, false);
 	if (!tmp_lim)
 	{
-		clear_all(get_data(NULL), NULL);
-		free_all(get_data(NULL));
-		cmd_clear(cmd);
-		return (-1);
+		close_in_child(cmd);
+		close_in_child(&get_data(NULL)->cmd);
+		free_in_fork(get_data(NULL));
+		return (cmd_clear(cmd), -1);
 	}
 	lim_size = ft_strlen(tmp_lim);
 	write_in_here_doc(fd, tmp_lim, replace_dollar, lim_size);
 	free(tmp_lim);
-	clear_all(get_data(NULL), NULL);
-	free_all(get_data(NULL));
+	close_in_child(cmd);
+	close_in_child(&get_data(NULL)->cmd);
+	free_in_fork(get_data(NULL));
 	cmd_clear(cmd);
-	close(fd);
-	return (0);
+	return ((void)close(fd), 0);
 }
 
 static void	heredoc_process(int fd, char *lim, t_cmd **cmd)
@@ -102,6 +102,7 @@ static void	heredoc_process(int fd, char *lim, t_cmd **cmd)
 	{
 		signal(SIGINT, here_doc_sig);
 		signal(SIGQUIT, SIG_IGN);
+		clear_history_data(get_data(NULL));
 		keep_fd_n_cmd_n_str(cmd, fd, NULL, false);
 		if (create_here_doc(fd, lim, cmd) == -1)
 		{
@@ -125,6 +126,8 @@ int	here_doc(char *lim, t_cmd **cmd)
 {
 	int	fd[2];
 
+	fd[0] = -1;
+	fd[1] = -1;
 	if (access(HEREDOC_FILE, F_OK) != -1)
 		unlink(HEREDOC_FILE);
 	fd[0] = open(HEREDOC_FILE, O_WRONLY | O_CREAT | O_TRUNC, 0777);
@@ -132,7 +135,10 @@ int	here_doc(char *lim, t_cmd **cmd)
 		return (-1);
 	heredoc_process(fd[0], lim, cmd);
 	if (g_sig == SIGINT)
+	{
+		close_in_child(cmd);
 		return (-1);
+	}
 	signal(SIGINT, SIG_IGN);
 	fd[1] = open(HEREDOC_FILE, O_RDONLY, 0777);
 	if (fd[1] == -1)

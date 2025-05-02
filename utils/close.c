@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 13:21:08 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 20:22:17 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 11:58:18 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,4 +45,17 @@ void	free_in_fork(t_data *data)
 	free_tab(data->envp);
 	clear_all(data, NULL);
 	free(data);
+}
+
+void	close_in_child(t_cmd **cmds)
+{
+	t_cmd	*current;
+
+	current = *cmds;
+	while (current)
+	{
+		close_all(&current->redir_in);
+		close_all(&current->redir_out);
+		current = current->next;
+	}
 }

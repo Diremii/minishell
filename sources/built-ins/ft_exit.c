@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_exit.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
+/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/10 15:05:05 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 15:36:01 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/02 10:29:50 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,8 +74,9 @@ void	ft_exit(t_data *data, char **args)
 		ft_printf_fd("exit\n", 1);
 	if (size_of_list(args) <= 1)
 	{
-		clear_all(data, NULL);
-		free_all(data);
+		clear_history_data(data);
+		close_in_child(&data->cmd);
+		free_in_fork(data);
 		exit(0);
 	}
 	exit_code = check_exit_arg(data, args);
@@ -85,7 +86,8 @@ void	ft_exit(t_data *data, char **args)
 		data->exit_status = 1;
 		return ;
 	}
-	clear_all(data, NULL);
-	free_all(data);
+	clear_history_data(data);
+	close_in_child(&data->cmd);
+	free_in_fork(data);
 	exit(exit_code);
 }

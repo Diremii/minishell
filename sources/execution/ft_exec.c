@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/10 13:58:29 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 20:07:55 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 12:23:02 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,22 +58,22 @@ void	ft_execve(t_cmd *cmd, t_data *data, int p_fd[2])
 	{
 		if (p_fd)
 			close_fd(p_fd);
-		free_tab(data->envp);
-		clear_all(data, NULL);
-		free(data);
+		clear_history_data(data);
+		close_in_child(&data->cmd);
+		free_in_fork(data);
 		exit(0);
 	}
 	if (is_built_ins(cmd, data))
 		return ;
-	else if (execve(cmd->cmd, cmd->flags, data->envp) == -1)
+	clear_history_data(data);
+	close_in_child(&data->cmd);
+	if (execve(cmd->cmd, cmd->flags, data->envp) == -1)
 	{
 		if (p_fd)
 			close_fd(p_fd);
 		if (check_is_dir(cmd->flags[0], true))
 			err = 125;
-		free_tab(data->envp);
-		clear_all(data, NULL);
-		free(data);
+		free_in_fork(data);
 		exit(EXIT_FAILURE + err);
 	}
 }
@@ -91,8 +91,9 @@ int	execute_fork(t_cmd *cmd, t_data *data)
 			exit(1);
 		if (redir_out(&cmd))
 			exit(1);
-		clear_history_data(data);
 		ft_execve(cmd, data, NULL);
+		clear_history_data(data);
+		close_in_child(&data->cmd);
 		free_in_fork(data);
 		exit(0);
 	}
@@ -109,7 +110,8 @@ int	execute_fork(t_cmd *cmd, t_data *data)
 int	single_process(t_data *data)
 {
 	if (data->cmd->cmd && (ft_strcmp(data->cmd->flags[0], "cd\0") == 0
-			|| ft_strcmp(data->cmd->flags[0], "export\0") == 0
+			|| (ft_strcmp(data->cmd->flags[0], "export\0") == 0
+				&& data->cmd->flags[1])
 			|| ft_strcmp(data->cmd->flags[0], "exit\0") == 0
 			|| ft_strcmp(data->cmd->flags[0], "unset\0") == 0))
 	{

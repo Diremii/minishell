@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   multi_cmd.c                                        :+:      :+:    :+:   */
+/*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 13:28:42 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 20:18:29 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 12:22:46 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,12 +28,10 @@ static void	child_process(t_cmd **cmd, t_data *data, int p_fd[2])
 	close(p_fd[1]);
 	if (redir_out(cmd))
 		exit(1);
-	clear_history_data(data);
 	ft_execve((*cmd), data, p_fd);
-	cmd_clear(&data->cmd);
-	free_tab(data->envp);
-	clear_all(data, NULL);
-	free(data);
+	clear_history_data(data);
+	close_in_child(&data->cmd);
+	free_in_fork(data);
 	exit(0);
 }
 
@@ -75,7 +73,8 @@ static int	pipe_and_fork(t_cmd **cmd, t_data *data)
 static int	last_process(t_cmd **cmd, t_data *data)
 {
 	if ((*cmd)->cmd && (ft_strcmp((*cmd)->flags[0], "cd\0") == 0
-			|| ft_strcmp((*cmd)->flags[0], "export\0") == 0))
+			|| (ft_strcmp((*cmd)->flags[0], "export\0") == 0
+				&& (*cmd)->flags[1])))
 	{
 		ft_execve((*cmd), data, NULL);
 		return (0);
@@ -91,6 +90,8 @@ int	exec_cmd(t_data *data)
 	t_cmd	*cmd;
 
 	cmd = data->cmd;
+	if (g_sig == SIGINT)
+		return (0);
 	check_all_access(cmd);
 	if (cmdsize(data->cmd) <= 1)
 	{

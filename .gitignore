@@ -1,0 +1,25 @@
+# tmp
+*.o
+.nfs*
+
+# lib
+*.a
+
+# tester
+42_pipex_tester
+.vscode
+
+# exec file
+*.out
+minishell
+
+# valgrind
+*.log
+
+# test
+*.txt
+bruh
+Hola
+infile
+file
+out*
