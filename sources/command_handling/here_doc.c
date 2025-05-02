@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 20:59:51 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 08:00:46 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,6 @@ static void	write_in_here_doc(int fd, char *lim,
 
 	line = NULL;
 	num_line = 0;
-	signal(SIGINT, heredoc_signal);
 	while (1)
 	{
 		line = readline("here_doc> ");
@@ -101,6 +100,8 @@ static void	heredoc_process(int fd, char *lim, t_cmd **cmd)
 		unlink(HEREDOC_FILE);
 	if (get_data(NULL)->last_pid == 0)
 	{
+		signal(SIGINT, here_doc_sig);
+		signal(SIGQUIT, SIG_IGN);
 		keep_fd_n_cmd_n_str(cmd, fd, NULL, false);
 		if (create_here_doc(fd, lim, cmd) == -1)
 		{
@@ -110,8 +111,13 @@ static void	heredoc_process(int fd, char *lim, t_cmd **cmd)
 		exit(0);
 	}
 	wait_pid(get_data(NULL));
-	if (get_data(NULL)->exit_status)
+	if (get_data(NULL)->exit_status == 130)
+	{
 		unlink(HEREDOC_FILE);
+		close(fd);
+		g_sig = SIGINT;
+		return ;
+	}
 	close(fd);
 }
 
@@ -124,12 +130,14 @@ int	here_doc(char *lim, t_cmd **cmd)
 	fd[0] = open(HEREDOC_FILE, O_WRONLY | O_CREAT | O_TRUNC, 0777);
 	if (fd[0] == -1)
 		return (-1);
-	g_sig = 0;
 	heredoc_process(fd[0], lim, cmd);
+	if (g_sig == SIGINT)
+		return (-1);
 	signal(SIGINT, SIG_IGN);
 	fd[1] = open(HEREDOC_FILE, O_RDONLY, 0777);
 	if (fd[1] == -1)
 		return (-1);
 	unlink(HEREDOC_FILE);
+	g_sig = 0;
 	return (fd[1]);
 }

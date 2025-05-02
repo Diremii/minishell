@@ -6,7 +6,7 @@
 /*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/01 20:39:08 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/02 07:43:09 by humontas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,6 @@ size_t	size_of_list(char **list);
 size_t	cmdsize(t_cmd *cmds);
 void	exit_error(char *str, int exit_code);
 void	setup_signals(void);
-void	here_doc_sig(int sig);
 void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
@@ -116,5 +115,6 @@ void	free_all(t_data *data);
 /* SIGNALS */
 void	readline_signal(int sig);
 void	heredoc_signal(int sig);
+void	here_doc_sig(int sig);
 
 #endif
