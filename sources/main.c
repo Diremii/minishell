@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:15:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/05 13:42:10 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 17:00:28 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,15 +75,6 @@ static void	signals_init(void)
 	get_data(NULL)->in_fork = false;
 	signal(SIGQUIT, SIG_IGN);
 	signal(SIGINT, readline_signal);
-}
-
-static void	free_n_exit(t_data *data)
-{
-	int	exit_status;
-
-	exit_status = data->exit_status;
-	free_all(data);
-	exit(exit_status);
 }
 
 int	main(int ac, char **av, char **envp)

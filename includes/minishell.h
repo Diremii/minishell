@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/05 16:47:53 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 17:00:22 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,6 +100,7 @@ void	exit_error(char *str, int exit_code);
 void	setup_signals(void);
 void	keep_fd_n_cmd_n_str(t_cmd **cmd, int fd, char *str, bool clear);
 void	close_in_child(t_cmd **cmds);
+void	free_n_exit(t_data *data);
 char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
 char	*cut_name(char *str);
