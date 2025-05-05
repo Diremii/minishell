@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 13:34:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 18:22:25 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 15:43:28 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,12 +71,16 @@ static int	check_end_heredoc(char *str, size_t i, char quote)
 		end_space = true;
 	if (!h_quote && (str[i] == '\'' || str[i] == '\"'))
 		h_quote = str[i];
-	if (str[i] == '\0' || h_quote == str[i])
+	else if (str[i] == '\0' || h_quote == str[i])
 		h_quote = 0;
-	if (!str[i] || (end_space && str[i] == ' ' && !h_quote))
+	if (!str[i] || (end_space && (str[i] == ' ' || str[i] == '|'
+		|| str[i] == '\t' || str[i] == '<' || str[i] == '>') && !h_quote))
 	{
-		count = 0;
 		end_space = false;
+		count = 3;
+		if (str[i] && str[i] == '<' && str[i + 1] == '<')
+			return (0);
+		count = 0;
 		return (1);
 	}
 	return (0);
