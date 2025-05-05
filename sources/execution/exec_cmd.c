@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exec_cmd.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/28 13:28:42 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/02 12:22:46 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/05 11:45:15 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,8 +90,12 @@ int	exec_cmd(t_data *data)
 	t_cmd	*cmd;
 
 	cmd = data->cmd;
+	//ft_printf_fd("test\n", 2);
 	if (g_sig == SIGINT)
+	{
+		//ft_printf_fd("g_sig : %d\n", 2, g_sig);
 		return (0);
+	}
 	check_all_access(cmd);
 	if (cmdsize(data->cmd) <= 1)
 	{

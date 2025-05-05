@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:15:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/02 10:37:45 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/05 12:03:02 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ static int	handle_input(t_data *data, char **input)
 		printf("exit\n");
 		return (0);
 	}
-	signal(SIGINT, SIG_IGN);
+	signal(SIGINT, readline_signal);
 	data->tokens = init_token(*input, data);
 	add_to_history(&data->history, *input);
 	return (1);
@@ -74,6 +74,15 @@ static void	signals_init(void)
 	g_sig = 0;
 	signal(SIGQUIT, SIG_IGN);
 	signal(SIGINT, readline_signal);
+}
+
+static void	free_n_exit(t_data *data)
+{
+	int	exit_status;
+
+	exit_status = data->exit_status;
+	free_all(data);
+	exit(exit_status);
 }
 
 int	main(int ac, char **av, char **envp)
@@ -101,5 +110,5 @@ int	main(int ac, char **av, char **envp)
 		exec_cmd(data);
 		clear_all(data, input);
 	}
-	free_all(data);
+	free_n_exit(data);
 }
