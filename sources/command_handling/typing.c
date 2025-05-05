@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/04 17:18:29 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/29 18:27:00 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 14:21:09 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,7 @@ int	add_in(t_cmd **cmd, t_token **current, int skip)
 {
 	int	ret;
 
-	ret = 0;
+	ret = skip;
 	if (current && *current
 		&& ((*current)->type == HEREDOC || (*current)->type == IN))
 	{
@@ -48,7 +48,7 @@ int	add_in(t_cmd **cmd, t_token **current, int skip)
 		{
 			if ((*current)->next)
 				(*current) = (*current)->next->next;
-			return (0);
+			return (2);
 		}
 		ret = add_redir(current, &(*cmd)->redir_in, cmd);
 		if (ret == 1)
@@ -64,7 +64,7 @@ int	add_out(t_cmd **cmd, t_token **current, int skip)
 {
 	int	ret;
 
-	ret = 0;
+	ret = skip;
 	if (current && *current
 		&& ((*current)->type == APPEND || (*current)->type == OUT))
 	{
@@ -72,7 +72,7 @@ int	add_out(t_cmd **cmd, t_token **current, int skip)
 		{
 			if ((*current)->next)
 				(*current) = (*current)->next->next;
-			return (0);
+			return (2);
 		}
 		ret = add_redir(current, &(*cmd)->redir_out, cmd);
 		if (ret == 1)

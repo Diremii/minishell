@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_command.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/27 15:15:53 by ttremel           #+#    #+#             */
-/*   Updated: 2025/04/30 14:07:22 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/05 14:12:17 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,15 +40,13 @@ int	add_arg(t_token **tokens, t_cmd **cmd)
 
 int	sort_cmd(t_token **current, t_cmd **cmd, t_data *data)
 {
-	int	err_in;
-	int	err_out;
+	int	err;
 
-	err_in = 0;
-	err_out = 0;
+	err = 0;
 	while (*current && (*current)->type != PIPE)
 	{
-		err_in = add_in(cmd, current, err_in);
-		if (err_in == 1)
+		err = add_in(cmd, current, err);
+		if (err == 1)
 			return (1);
 		if (add_arg(current, cmd))
 		{
@@ -56,8 +54,8 @@ int	sort_cmd(t_token **current, t_cmd **cmd, t_data *data)
 			free((*cmd)->cmd);
 			return (1);
 		}
-		err_out = add_out(cmd, current, err_out);
-		if (err_out == 1)
+		err = add_out(cmd, current, err);
+		if (err == 1)
 			return (1);
 	}
 	if (add_cmd(cmd, data))
