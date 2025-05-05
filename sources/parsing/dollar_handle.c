@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/11 13:34:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/05 15:43:28 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 16:47:53 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ static int	put_var_in_lst(char *str, t_list **head, char quote, size_t *i)
 
 	new = NULL;
 	if (quote != '<' && quote != '\'' && str[*i] == '$'
-		&& !is_not_valid_char(str[*i + 1]))
+		&& !is_blacklisted(str[*i + 1]))
 	{
 		new = handle_dollars(str, i, quote, get_data(NULL));
 		if (!new)

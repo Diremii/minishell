@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:10:48 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/02 16:35:22 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 16:47:53 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,6 @@ char	*replace_dollar_in_str(char *str, t_data *data, bool keep_space);
 char	*path_of(char *cmd, char **env);
 char	*cut_quote(char *str);
 char	*get_flag(char *input, size_t *i, bool keep_quote);
-int		is_not_valid_char(char c);
 
 /* COMMAND */
 t_redir	*new_redir(char *content, t_token_type type, t_cmd **cmd);
@@ -105,7 +104,7 @@ char	**expand_alloc(char **list, size_t old_size, size_t new_size);
 char	*get_env_key(char *s);
 char	*cut_name(char *str);
 char	*lst_to_str(t_list *head);
-int		is_not_valid_char(char c);
+int		is_blacklisted(char c);
 
 /* FREE */
 void	free_tab(char **list);

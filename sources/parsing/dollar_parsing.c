@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/15 18:20:39 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 17:52:05 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 16:48:57 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,14 +54,6 @@ static char	*get_var(char *str, bool del_space, t_data *data)
 	}
 	var = ft_strdup("");
 	return (var);
-}
-
-int	is_valid(char c)
-{
-	if ((!(c >= '\a' && c <= '\v') && c != '\"' && c != '\0'
-			&& c != '\'' && c != ']' && c != ' ' && c != '['))
-		return (1);
-	return (0);
 }
 
 t_list	*handle_dollars(char *str, size_t *i, char quote, t_data *data)

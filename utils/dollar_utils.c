@@ -6,16 +6,21 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 16:20:28 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/01 16:22:40 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 16:47:53 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-int	is_not_valid_char(char c)
+int	is_blacklisted(char c)
 {
-	if ((c >= '\a' && c <= '\v') || c == '\"' || c == '\'' || c == '$'
-		|| c == ']' || c == '[' || c == '\0' || c == ' ' || c == '[')
+	if ((c >= '\a' && c <= '\v') || c == '\"' || c == '\''
+		|| c == ']' || c == '[' || c == '\0' || c == ' ' || c == '['
+		|| c == '~' || c  == '/' || c == '`' || c == '>' || c == '='
+		|| c == ':' || c == ';' || c == '{' || c == '+'
+		|| c == '}' || c == '(' || c == ')' || c == '&'
+		|| c == '^' || c == '%' || c == '#' || c == '!'
+		|| c == '<' || c == ',' || c == '.' || c == 92)
 		return (1);
 	return (0);
 }
@@ -47,9 +52,7 @@ char	*cut_name(char *str)
 	i = 0;
 	if (str[0] == '?')
 		return (ft_strdup("?"));
-	while (str[i] && !(str[i] >= '\a' && str[i] <= '\v') && str[i] != '$'
-		&& str[i] != '\"' && str[i] != '\'' && str[i] != ']' && str[i] != ' '
-		&& str[i] != '[')
+	while (str[i] && str[i] != '$' && !is_blacklisted(str[i]))
 		i++;
 	name = ft_strndup(str, i);
 	return (name);
