@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 15:42:06 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/02 16:36:32 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 13:41:46 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -128,6 +128,9 @@ int	here_doc(char *lim, t_cmd **cmd)
 
 	fd[0] = -1;
 	fd[1] = -1;
+	get_data(NULL)->in_fork = true;
+	if (g_sig == SIGINT)
+		return (-1);
 	if (access(HEREDOC_FILE, F_OK) != -1)
 		unlink(HEREDOC_FILE);
 	fd[0] = open(HEREDOC_FILE, O_WRONLY | O_CREAT | O_TRUNC, 0777);

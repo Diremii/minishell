@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:15:05 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/05 12:03:02 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 13:42:10 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,6 +72,7 @@ static int	handle_input(t_data *data, char **input)
 static void	signals_init(void)
 {
 	g_sig = 0;
+	get_data(NULL)->in_fork = false;
 	signal(SIGQUIT, SIG_IGN);
 	signal(SIGINT, readline_signal);
 }

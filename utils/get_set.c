@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_set.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: humontas <humontas@student.42.fr>          +#+  +:+       +#+        */
+/*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/17 12:27:01 by ttremel           #+#    #+#             */
-/*   Updated: 2025/05/02 11:34:26 by humontas         ###   ########.fr       */
+/*   Updated: 2025/05/05 13:41:33 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ static t_data	*set_data(t_history *history)
 	data->cmd = NULL;
 	data->tokens = NULL;
 	data->paths = NULL;
+	data->in_fork = false;
 	return (data);
 }
 

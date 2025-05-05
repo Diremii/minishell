@@ -6,7 +6,7 @@
 /*   By: ttremel <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/03 11:17:07 by humontas          #+#    #+#             */
-/*   Updated: 2025/05/05 11:56:54 by ttremel          ###   ########.fr       */
+/*   Updated: 2025/05/05 13:41:58 by ttremel          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,16 @@
 void	readline_signal(int sig)
 {
 	(void)sig;
-	printf("\n");
-	rl_on_new_line();
-	rl_replace_line("", 0);
-	rl_redisplay();
-	get_data(NULL)->exit_status = 130;
-	
+	if (!get_data(NULL)->in_fork)
+	{
+		printf("\n");
+		rl_on_new_line();
+		rl_replace_line("", 0);
+		rl_redisplay();
+		get_data(NULL)->exit_status = 130;
+	}
+	else
+		get_data(NULL)->in_fork = false;
 }
 
 void	here_doc_sig(int sig)
