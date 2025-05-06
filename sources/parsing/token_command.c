@@ -41,7 +41,8 @@ char	*get_flag(char *input, size_t *i, bool keep_quote)
 	char	*str;
 
 	j = *i;
-	while (input[*i] && input[*i] != ' ' && !is_opperator(input[*i]))
+	while (input[*i] && input[*i] != ' ' && input[*i] != '\t'
+		&& !is_opperator(input[*i]))
 	{
 		skip_quote(input, i);
 		if (input[*i] == '\0')
